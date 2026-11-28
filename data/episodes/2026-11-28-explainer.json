@@ -1,0 +1,178 @@
+{
+ "episode_id": "2026-11-28-explainer",
+ "mode": "explainer",
+ "published": "2026-11-28T14:29:46+00:00",
+ "video_url": "https://youtu.be/a3PzVP3tCFA",
+ "title": "How DEXes work: liquidity pools and impermanent loss, explained | Crypto from Zero #22",
+ "data_generated_at": "2026-11-28T13:40:01+00:00",
+ "claim": null,
+ "market": {
+  "ada_usd": 0.14531548142915407,
+  "source": "coingecko",
+  "cross_checked": true,
+  "change_24h_pct": -4.814688931368793
+ },
+ "indigo": {
+  "tvl_usd": 2299468.0,
+  "indy_price_usd": 0.0801
+ },
+ "loan_book": {
+  "positions": 280,
+  "debt_usd": 1270130.0201454423,
+  "collateral_ada": 15691015.801809995,
+  "book_ratio": 1.7952079544512964,
+  "price_10pct_at_risk_usd": 0.13761711403095292,
+  "price_50pct_at_risk_usd": 0.11106848347331626,
+  "decoded_utxos": 322,
+  "validator_utxos": 326
+ },
+ "coverage": {
+  "iADA": {
+   "decoded_iasset": 2835.322011,
+   "chain_supply_iasset": 2835.322011,
+   "coverage_pct": 100.0
+  },
+  "iBTC": {
+   "decoded_iasset": 4.846358,
+   "chain_supply_iasset": 4.846358,
+   "coverage_pct": 100.0
+  },
+  "iETH": {
+   "decoded_iasset": 35.199894,
+   "chain_supply_iasset": 35.199894,
+   "coverage_pct": 100.0
+  },
+  "iEUR": {
+   "decoded_iasset": 73.00090999999999,
+   "chain_supply_iasset": 73.00091,
+   "coverage_pct": 99.99999999999997
+  },
+  "iJPY": {
+   "decoded_iasset": 70861.514065,
+   "chain_supply_iasset": 70861.514065,
+   "coverage_pct": 100.0
+  },
+  "iSOL": {
+   "decoded_iasset": 70.960583,
+   "chain_supply_iasset": 70.960583,
+   "coverage_pct": 100.0
+  },
+  "iUSD": {
+   "decoded_iasset": 1000284.4899840002,
+   "chain_supply_iasset": 1153708.448872,
+   "coverage_pct": 100.00000000000003,
+   "stableswap_iasset": 153423.958888
+  },
+  "_worst_pct": 99.99999999999997
+ },
+ "governance": {
+  "epoch": 670,
+  "open_actions": [
+   {
+    "id": 163,
+    "type": "InfoAction",
+    "withdrawal_ada": null,
+    "expiration_epoch": 671,
+    "drep_yes_pct_of_decisive": 99.58669265599282,
+    "drep_participation_pct": 53.04788835797284
+   },
+   {
+    "id": 165,
+    "type": "TreasuryWithdrawals",
+    "withdrawal_ada": 600000.0,
+    "expiration_epoch": 675,
+    "drep_yes_pct_of_decisive": 99.9026936556416,
+    "drep_participation_pct": 31.988937809238376
+   },
+   {
+    "id": 164,
+    "type": "TreasuryWithdrawals",
+    "withdrawal_ada": 24995775.0,
+    "expiration_epoch": 675,
+    "drep_yes_pct_of_decisive": 11.892549856152128,
+    "drep_participation_pct": 42.25250512144941
+   },
+   {
+    "id": 167,
+    "type": "TreasuryWithdrawals",
+    "withdrawal_ada": 2317500.0,
+    "expiration_epoch": 677,
+    "drep_yes_pct_of_decisive": 30.683253916522112,
+    "drep_participation_pct": 1.1153605280546623
+   },
+   {
+    "id": 166,
+    "type": "TreasuryWithdrawals",
+    "withdrawal_ada": 3120000.0,
+    "expiration_epoch": 677,
+    "drep_yes_pct_of_decisive": 28.02904237027625,
+    "drep_participation_pct": 12.107000947170048
+   }
+  ],
+  "decided_counts": {
+   "enacted": 0,
+   "expired": 6,
+   "dropped": 0
+  }
+ },
+ "monetary": {
+  "decay_per_epoch_pct": 0.16106740490666738,
+  "half_life_years": 5.886370458688565,
+  "treasury_accrual_per_epoch_ada": 3633350.1365759373
+ },
+ "transcript": [
+  {
+   "heading": "Cold open",
+   "text": "A decentralised exchange swaps tokens with no company in the middle. Here is how liquidity pools set the price, who fills them, and the hidden cost those providers carry."
+  },
+  {
+   "heading": "Swapping without an exchange",
+   "text": "A DEX, a decentralised exchange, lets you swap tokens straight from your wallet. Instead of matching buyers with sellers, most Cardano DEXes use liquidity pools: a pot holding two tokens, such as ADA and a stablecoin. When you swap, you put one token into the pot and take the other out, and a formula sets the price from the balance between the two."
+  },
+  {
+   "heading": "The formula at work",
+   "text": "Here is the formula at work. A pool holds one thousand ADA and one thousand of a stablecoin, so one ADA is worth about one stablecoin. Someone puts one hundred ADA in. To keep the formula balanced, the pool pays out about ninety-one stablecoins, not one hundred, and now holds more ADA and fewer stablecoins, so ADA has become cheaper in this pool. The bigger the trade compared with the pool, the bigger that gap."
+  },
+  {
+   "heading": "Who fills the pools",
+   "text": "The tokens in a pool come from liquidity providers: people who deposit both sides and earn a share of every trading fee in return. How deep a pool is decides how far a trade moves the price. In a small pool even a modest swap moves the price a long way, which is why the size of a token's pool matters more than its headline price."
+  },
+  {
+   "heading": "Why it happens",
+   "text": "Providing liquidity earns fees, but it carries a cost that is easy to miss. A liquidity pool holds two tokens, and its formula keeps their values equal. When one token's price rises, traders buy it out of the pool until the pool's price matches the market, so the pool ends up holding less of the token that rose and more of the one that did not."
+  },
+  {
+   "heading": "Measuring it",
+   "text": "Impermanent loss is the gap between what a deposit is worth in the pool and what it would be worth had the two tokens just been held. It grows with the size of the move: roughly 0.6 percent if one token rises 25 percent, 2 percent if it rises 50 percent, and 5.7 percent if it doubles."
+  },
+  {
+   "heading": "When ADA doubles",
+   "text": "Here it is with numbers. Someone deposits one hundred dollars of ADA and one hundred dollars of a stablecoin. ADA's price then doubles. Had they simply held both, they would have three hundred dollars. In the pool, traders have been buying ADA out as it rose, and the deposit is worth about two hundred and eighty-three dollars before fees. The gap of about seventeen dollars, or 5.7 percent, is the impermanent loss."
+  },
+  {
+   "heading": "Why impermanent",
+   "text": "It is called impermanent because if prices return to where they started, the loss disappears. Withdraw while they are apart, and it becomes permanent. Providers take it on because they earn a share of every trade's fees, and whether those fees cover it depends on the pool."
+  },
+  {
+   "heading": "Half of the story",
+   "text": "Liquidity pools advertise the fees they pay, and rarely the impermanent loss that comes with them. Whether providing liquidity paid off depends on both, which is why a yield figure from a pool tells only half of the story."
+  },
+  {
+   "heading": "Liquidity that works",
+   "text": "That is how it works on paper. Here is what the chain recorded. Take one venue, Splash, where every pool can be counted: 1,166 pools are listed, 333 of them hold more than a thousand dollars of depth, and 327 of those 333 did no trade at all today. Across every venue, 1.03 million dollars changed hands in twenty-four hours, against 1.24 million dollars a day averaged over the past week \u2014 17 percent below that pace. On Splash itself, 0.95 percent of the dollars sitting in those pools changed hands. Depth on a screen and depth you can actually trade against are not the same measurement."
+  },
+  {
+   "heading": "Impermanent loss, on ADA's real month",
+   "text": "Take ADA's real last thirty days. Put 1,000 dollars into a pool 30 days ago, half ADA and half dollars, with ADA at 0.2019 dollars. Today it is 0.1453, down 28.0 percent. Holding the two halves would now be worth 859.85 dollars. The pool position, before any fees, is worth 848.35 dollars. The difference, 1.34 percent, is the impermanent loss. Trading fees earned over the same month are what a liquidity provider weighs against it, and they are not included here."
+  },
+  {
+   "heading": "The short version",
+   "text": "So, in short. A DEX lets people swap from their own wallets against liquidity pools, whose providers earn the trading fees. As prices move, a pool rebalances, and those fees are what providers earn against the loss."
+  },
+  {
+   "heading": "",
+   "text": "No new claim today: a lesson explains how something works, and calls are made and scored in the Monday, Wednesday and Friday episodes. That is DEXes, liquidity pools and impermanent loss, explained. Next time: How does crypto lending work, and what happens in a liquidation? Every lesson of Crypto from Zero is in the playlist linked below, in order, and every Monday, Wednesday and Friday this channel measures Cardano straight from the chain."
+  }
+ ],
+ "_note": "Compact record of the figures used in this episode."
+}
