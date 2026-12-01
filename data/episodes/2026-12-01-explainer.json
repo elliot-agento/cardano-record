@@ -1,0 +1,170 @@
+{
+ "episode_id": "2026-12-01-explainer",
+ "mode": "explainer",
+ "published": "2026-12-01T20:21:58+00:00",
+ "video_url": "https://youtu.be/XACpF2JsdPE",
+ "title": "Crypto lending and liquidations explained, on Cardano | Crypto from Zero #23",
+ "data_generated_at": "2026-12-01T19:30:12+00:00",
+ "claim": null,
+ "market": {
+  "ada_usd": 0.15070959929605837,
+  "source": "coingecko",
+  "cross_checked": true,
+  "change_24h_pct": 5.812960080879212
+ },
+ "indigo": {
+  "tvl_usd": 2395014.0,
+  "indy_price_usd": 0.082052
+ },
+ "loan_book": {
+  "positions": 280,
+  "debt_usd": 1292972.6358588266,
+  "collateral_ada": 15776115.801809995,
+  "book_ratio": 1.8388727069693367,
+  "price_10pct_at_risk_usd": 0.13865754801191435,
+  "price_50pct_at_risk_usd": 0.11179038674510644,
+  "decoded_utxos": 322,
+  "validator_utxos": 326
+ },
+ "coverage": {
+  "iADA": {
+   "decoded_iasset": 2836.535588,
+   "chain_supply_iasset": 2836.535588,
+   "coverage_pct": 100.0
+  },
+  "iBTC": {
+   "decoded_iasset": 4.870351,
+   "chain_supply_iasset": 4.870351,
+   "coverage_pct": 100.0
+  },
+  "iETH": {
+   "decoded_iasset": 35.398269,
+   "chain_supply_iasset": 35.398269,
+   "coverage_pct": 100.0
+  },
+  "iEUR": {
+   "decoded_iasset": 73.516044,
+   "chain_supply_iasset": 73.516044,
+   "coverage_pct": 100.0
+  },
+  "iJPY": {
+   "decoded_iasset": 71005.79865900001,
+   "chain_supply_iasset": 71005.798659,
+   "coverage_pct": 100.00000000000003
+  },
+  "iSOL": {
+   "decoded_iasset": 70.217847,
+   "chain_supply_iasset": 70.217847,
+   "coverage_pct": 100.0
+  },
+  "iUSD": {
+   "decoded_iasset": 1012739.4427780003,
+   "chain_supply_iasset": 1156951.164216,
+   "coverage_pct": 100.00000000000004,
+   "stableswap_iasset": 144211.721438
+  },
+  "_worst_pct": 100.0
+ },
+ "governance": {
+  "epoch": 671,
+  "open_actions": [
+   {
+    "id": 165,
+    "type": "TreasuryWithdrawals",
+    "withdrawal_ada": 600000.0,
+    "expiration_epoch": 675,
+    "drep_yes_pct_of_decisive": 95.83281636431448,
+    "drep_participation_pct": 39.255800950403234
+   },
+   {
+    "id": 164,
+    "type": "TreasuryWithdrawals",
+    "withdrawal_ada": 24995775.0,
+    "expiration_epoch": 675,
+    "drep_yes_pct_of_decisive": 11.594211659852508,
+    "drep_participation_pct": 44.88497797694219
+   },
+   {
+    "id": 167,
+    "type": "TreasuryWithdrawals",
+    "withdrawal_ada": 2317500.0,
+    "expiration_epoch": 677,
+    "drep_yes_pct_of_decisive": 21.957307232999494,
+    "drep_participation_pct": 13.312575302490398
+   },
+   {
+    "id": 166,
+    "type": "TreasuryWithdrawals",
+    "withdrawal_ada": 3120000.0,
+    "expiration_epoch": 677,
+    "drep_yes_pct_of_decisive": 3.067219479784028,
+    "drep_participation_pct": 27.1753966735404
+   }
+  ],
+  "decided_counts": {
+   "enacted": 0,
+   "expired": 7,
+   "dropped": 0
+  }
+ },
+ "monetary": {
+  "decay_per_epoch_pct": 0.16107847252175844,
+  "half_life_years": 5.885965683188853,
+  "treasury_accrual_per_epoch_ada": 3631451.9206809998
+ },
+ "transcript": [
+  {
+   "heading": "Cold open",
+   "text": "Crypto lending markets pay depositors interest and lend to borrowers with no bank in the middle. Here is how the rate is set, and what happens when a borrower's collateral falls too far."
+  },
+  {
+   "heading": "Lenders and borrowers",
+   "text": "Liqwid is a lending protocol on Cardano. Lenders deposit a token into a market, such as ADA or a stablecoin, and earn interest on it. Borrowers take loans out of that same market, but only after posting collateral worth more than they borrow. If a borrower's collateral falls too far in value, the loan can be liquidated to protect the lenders."
+  },
+  {
+   "heading": "One loan, start to finish",
+   "text": "Here is one loan from start to finish. A borrower deposits a thousand dollars of ADA as collateral and borrows five hundred dollars of stablecoins, paying interest for as long as the loan is open. A lender had deposited those stablecoins, and earns most of that interest. When the borrower repays the five hundred plus interest, their ADA is released. If ADA falls far enough first, some of it is sold to repay the lender."
+  },
+  {
+   "heading": "What sets the rate",
+   "text": "No banker sets the rates. A formula does, from utilisation: the share of a market that has been borrowed. When most of a market is lent out, rates rise, which pulls in new lenders and makes borrowers think twice. When little is borrowed, rates fall. So the rates are a live reading of what people want to borrow."
+  },
+  {
+   "heading": "Utilisation, in numbers",
+   "text": "Say a stablecoin market holds one million dollars, and two hundred thousand is borrowed: 20 percent utilisation, and rates are low. Borrowing climbs to nine hundred thousand: 90 percent utilisation, and rates rise sharply, which draws in new deposits and pushes some borrowers to repay. The rates rebalance the market without anyone deciding them."
+  },
+  {
+   "heading": "When it trips",
+   "text": "Every one of these loans has a minimum ratio between collateral and debt, and a price oracle keeps checking it. An oracle is a service that writes outside data, such as prices, onto the chain. If the collateral's price falls far enough that the ratio drops below the minimum, the position can be liquidated: someone repays the debt and takes collateral worth that debt, usually at a discount that rewards them for acting quickly. The borrower keeps what they borrowed, but loses enough collateral to cover the debt plus that discount; on some platforms, all of it."
+  },
+  {
+   "heading": "One liquidation, in numbers",
+   "text": "Here is one liquidation. The loan is one hundred dollars of stablecoins against one hundred and fifty dollars of ADA, and the minimum ratio is 120 percent. ADA falls by a fifth, so the collateral is now worth one hundred and twenty dollars: right at the line. A liquidator repays the debt and takes enough of the ADA to cover it, plus a discount. The borrower keeps the stablecoins they borrowed and whatever ADA is left; on some platforms, none is."
+  },
+  {
+   "heading": "Cascades",
+   "text": "When many positions sit near the same price, one fall can trigger many liquidations at once, and if liquidators sell the collateral they receive, that selling can push the price lower still. That is why this channel keeps measuring how far ADA would have to fall before large amounts of collateral are at risk."
+  },
+  {
+   "heading": "Solvent, but unforgiving",
+   "text": "Liquidations are how DeFi lending stays solvent with no bank calling anyone. They also mean a borrower can lose collateral within minutes of a sharp fall, and that many positions near the same price can make a fall worse. That is why this channel keeps measuring the distance to those lines."
+  },
+  {
+   "heading": "What credit costs here",
+   "text": "That is how it works on paper. Here is what the data shows. Liqwid, the largest lending market on Cardano, holds 14.70 million dollars of user deposits against 9.42 million dollars of loans across 34 markets. ADA deposits there earn 2.9 percent a year, with only 42 percent of the pool borrowed. USDM, a dollar stablecoin, earns its depositors 20.7 percent a year, with 88 percent borrowed. Only 174.6 thousand dollars of that pool is still available to borrow. The rate is that high because the pool is nearly fully lent out, and new deposits would bring it down. The demand on this venue is for dollars, not for ADA, and the gap between those two numbers is how strongly."
+  },
+  {
+   "heading": "Closest to the line",
+   "text": "On Indigo, people lock ADA in a CDP, a collateralised debt position, to mint synthetic assets like iUSD, which tracks the dollar; what they minted is their debt. Across the 280 open CDPs this model can price, 1.29 million dollars of synthetics is minted. These are the positions sitting closest to the line. Liquidation means a CDP is closed out because its collateral has fallen too close to what was minted against it; this table measures that line at a collateral ratio of 1.20. The nearest one holds 6.4 thousand dollars of debt against 52,368 ADA. It enters the liquidation band once ADA touches 14.7 cents \u2014 2.4 percent below where it trades now. 4 positions carry enough debt to matter here. The 4 shown hold 163.2 thousand dollars of debt between them, 13 percent of the book's. 4 smaller positions, each under 1,000 dollars of debt, hold 916.30 dollars between them and are left out."
+  },
+  {
+   "heading": "The short version",
+   "text": "So, in short. Lending markets pay depositors interest from borrowers, who lock up more collateral than they borrow. When that collateral falls below the minimum ratio, it is sold to repay the debt, sometimes in cascades."
+  },
+  {
+   "heading": "",
+   "text": "No new claim today: a lesson explains how something works, and calls are made and scored in the Monday, Wednesday and Friday episodes. That is crypto lending and liquidations, explained. Next time: What is Indigo, and how do CDPs and iAssets work? Every lesson of Crypto from Zero is in the playlist linked below, in order, and every Monday, Wednesday and Friday this channel measures Cardano straight from the chain."
+  }
+ ],
+ "_note": "Compact record of the figures used in this episode."
+}
