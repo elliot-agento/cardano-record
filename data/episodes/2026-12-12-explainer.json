@@ -1,0 +1,162 @@
+{
+ "episode_id": "2026-12-12-explainer",
+ "mode": "explainer",
+ "published": "2026-12-13T00:34:13+00:00",
+ "video_url": "https://youtu.be/mMB3gzvupkQ",
+ "title": "Perpetual futures and funding rates explained, on Cardano's Strike | Crypto from Zero #26",
+ "data_generated_at": "2026-12-12T23:46:32+00:00",
+ "claim": null,
+ "market": {
+  "ada_usd": 0.12322223805720824,
+  "source": "coingecko",
+  "cross_checked": true,
+  "change_24h_pct": -1.5268721738942792
+ },
+ "indigo": {
+  "tvl_usd": 2401103.0,
+  "indy_price_usd": 0.088714
+ },
+ "loan_book": {
+  "positions": 272,
+  "debt_usd": 859635.1525489853,
+  "collateral_ada": 13250417.943027996,
+  "book_ratio": 1.8993478213308161,
+  "price_10pct_at_risk_usd": 0.11555728426790657,
+  "price_50pct_at_risk_usd": 0.08289877627733284,
+  "decoded_utxos": 323,
+  "validator_utxos": 327
+ },
+ "coverage": {
+  "iADA": {
+   "decoded_iasset": 2641.5356300000003,
+   "chain_supply_iasset": 2641.53563,
+   "coverage_pct": 100.00000000000003
+  },
+  "iBTC": {
+   "decoded_iasset": 4.865304,
+   "chain_supply_iasset": 4.865304,
+   "coverage_pct": 100.0
+  },
+  "iETH": {
+   "decoded_iasset": 35.965844,
+   "chain_supply_iasset": 35.965844,
+   "coverage_pct": 100.0
+  },
+  "iEUR": {
+   "decoded_iasset": 73.516044,
+   "chain_supply_iasset": 73.516044,
+   "coverage_pct": 100.0
+  },
+  "iJPY": {
+   "decoded_iasset": 63221.775154999996,
+   "chain_supply_iasset": 63221.775155,
+   "coverage_pct": 99.99999999999999
+  },
+  "iSOL": {
+   "decoded_iasset": 69.73343700000001,
+   "chain_supply_iasset": 69.733437,
+   "coverage_pct": 100.00000000000003
+  },
+  "iUSD": {
+   "decoded_iasset": 686462.5326669998,
+   "chain_supply_iasset": 1196455.531108,
+   "coverage_pct": 99.99999999999997,
+   "stableswap_iasset": 509992.998441
+  },
+  "_worst_pct": 99.99999999999997
+ },
+ "governance": {
+  "epoch": 673,
+  "open_actions": [
+   {
+    "id": 165,
+    "type": "TreasuryWithdrawals",
+    "withdrawal_ada": 600000.0,
+    "expiration_epoch": 675,
+    "drep_yes_pct_of_decisive": 96.5585312319184,
+    "drep_participation_pct": 51.06739617607495
+   },
+   {
+    "id": 164,
+    "type": "TreasuryWithdrawals",
+    "withdrawal_ada": 24995775.0,
+    "expiration_epoch": 675,
+    "drep_yes_pct_of_decisive": 18.237429633638094,
+    "drep_participation_pct": 55.19369927841725
+   },
+   {
+    "id": 167,
+    "type": "TreasuryWithdrawals",
+    "withdrawal_ada": 2317500.0,
+    "expiration_epoch": 677,
+    "drep_yes_pct_of_decisive": 51.5158400763947,
+    "drep_participation_pct": 45.32914430462638
+   },
+   {
+    "id": 166,
+    "type": "TreasuryWithdrawals",
+    "withdrawal_ada": 3120000.0,
+    "expiration_epoch": 677,
+    "drep_yes_pct_of_decisive": 1.5138758910000205,
+    "drep_participation_pct": 44.71375316837411
+   },
+   {
+    "id": 168,
+    "type": "InfoAction",
+    "withdrawal_ada": null,
+    "expiration_epoch": 679,
+    "drep_yes_pct_of_decisive": 21.833854897017037,
+    "drep_participation_pct": 7.082283520856393
+   }
+  ],
+  "decided_counts": {
+   "enacted": 0,
+   "expired": 5,
+   "dropped": 0
+  }
+ },
+ "monetary": {
+  "decay_per_epoch_pct": 0.16103191389780225,
+  "half_life_years": 5.8876688454044,
+  "treasury_accrual_per_epoch_ada": 3621993.709659815
+ },
+ "transcript": [
+  {
+   "heading": "Cold open",
+   "text": "The most traded product in crypto is not a coin. It is a contract that never expires. Here is how perpetual futures work, and what funding looks like on Cardano today."
+  },
+  {
+   "heading": "A contract with no expiry",
+   "text": "A perpetual future, or perp, is a contract that tracks a price with no expiry date. A long position gains if the price rises, a short gains if it falls, and neither owns the asset itself. Most perps allow leverage, where a small deposit controls a bigger position."
+  },
+  {
+   "heading": "Funding",
+   "text": "Because a perp never expires, something has to keep its price near the real one. That is funding: when the perp trades above the market, longs pay shorts, and when it trades below, shorts pay longs. On Strike Finance, Cardano's perpetuals exchange, funding is paid every hour."
+  },
+  {
+   "heading": "Funding, in numbers",
+   "text": "Here is funding with numbers. Say the perp trades above the real price, and funding is 0.01 percent an hour. Someone holding a long position worth one thousand dollars pays ten cents that hour to the shorts. If it stayed that way for a day, that would be two dollars forty. Small by the hour, but it adds up for anyone holding a position for weeks."
+  },
+  {
+   "heading": "Leverage cuts both ways",
+   "text": "With ten times leverage, a 10 percent move the wrong way wipes out the deposit, and the exchange closes the position before it goes further. Leverage multiplies losses exactly as it multiplies gains."
+  },
+  {
+   "heading": "Why prices swing so hard",
+   "text": "Perps are the most traded product in crypto, and part of why prices can swing so hard: when many leveraged positions are closed at once, those forced trades push the price further. Funding also shows which side is paying to hold its position, which is why this channel reports it."
+  },
+  {
+   "heading": "What a crowded position costs",
+   "text": "That is how it works on paper. Here is what the data shows. Cardano has a perpetuals market: Strike Finance lists 41 contracts. A funding rate is the rent one side pays the other for staying where it is. Betting the price goes up is called a long, betting it goes down a short. Strike charges a resting rate of about 11 percent a year, which longs pay even when nothing is lopsided. A rate well above that, or shorts paying, says which way the crowd is leaning without anyone having to guess. On ADA itself, shorts are paying longs 10 percent annualised \u2014 so it is the short side that is crowded here today. The NIGHT contract sits at that resting rate, so it shows no lean either way. The extreme today is MSTR, where shorts are paying 481 percent annualised to keep the position on. A number like that is not a forecast \u2014 it is the cost of a crowded trade, and it is being paid hourly. Across the board, 10 markets have longs paying: 6 at and 4 below the resting rate; 23 have shorts paying, and 8 are flat. One caveat worth stating: this shows the rate, not the size behind it. It is what a position costs, not how much money is standing on either side."
+  },
+  {
+   "heading": "The short version",
+   "text": "So, in short. A perpetual tracks a price with no expiry, funding payments keep it in line, and leverage magnifies losses as much as gains."
+  },
+  {
+   "heading": "",
+   "text": "No new claim today: a lesson explains how something works, and calls are made and scored in the Monday, Wednesday and Friday episodes. That is perpetual futures, explained. Next time: What can break a DeFi app: a bad price, or bad code? Every lesson of Crypto from Zero is in the playlist linked below, in order, and every Monday, Wednesday and Friday this channel measures Cardano straight from the chain."
+  }
+ ],
+ "_note": "Compact record of the figures used in this episode."
+}
