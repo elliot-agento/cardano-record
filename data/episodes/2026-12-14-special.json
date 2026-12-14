@@ -1,0 +1,258 @@
+{
+ "episode_id": "2026-12-14-special",
+ "mode": "special",
+ "published": "2026-12-14T12:15:25+00:00",
+ "video_url": "https://youtu.be/AKEVWeK7wJI",
+ "title": "Cardano governance & treasury: a 25M ADA treasury ask is up for a vote, treasury recap (Dec 14)",
+ "data_generated_at": "2026-12-14T10:56:08+00:00",
+ "claim": null,
+ "market": {
+  "ada_usd": 0.12350519583131,
+  "source": "coingecko",
+  "cross_checked": true,
+  "change_24h_pct": -0.34147378180545884
+ },
+ "indigo": {
+  "tvl_usd": 2408523.0,
+  "indy_price_usd": 0.089677
+ },
+ "loan_book": {
+  "positions": 269,
+  "debt_usd": 853535.8650825145,
+  "collateral_ada": 13199861.773188993,
+  "book_ratio": 1.909997669619105,
+  "price_10pct_at_risk_usd": 0.11555663590433594,
+  "price_50pct_at_risk_usd": 0.08322224305613049,
+  "decoded_utxos": 318,
+  "validator_utxos": 322
+ },
+ "coverage": {
+  "iADA": {
+   "decoded_iasset": 2641.5356300000003,
+   "chain_supply_iasset": 2641.53563,
+   "coverage_pct": 100.00000000000003
+  },
+  "iBTC": {
+   "decoded_iasset": 4.8360270000000005,
+   "chain_supply_iasset": 4.836027,
+   "coverage_pct": 100.00000000000003
+  },
+  "iETH": {
+   "decoded_iasset": 35.965844,
+   "chain_supply_iasset": 35.965844,
+   "coverage_pct": 100.0
+  },
+  "iEUR": {
+   "decoded_iasset": 73.516044,
+   "chain_supply_iasset": 73.516044,
+   "coverage_pct": 100.0
+  },
+  "iJPY": {
+   "decoded_iasset": 63221.775154999996,
+   "chain_supply_iasset": 63221.775155,
+   "coverage_pct": 99.99999999999999
+  },
+  "iSOL": {
+   "decoded_iasset": 69.73343700000001,
+   "chain_supply_iasset": 69.733437,
+   "coverage_pct": 100.00000000000003
+  },
+  "iUSD": {
+   "decoded_iasset": 686420.5264159999,
+   "chain_supply_iasset": 1202651.809137,
+   "coverage_pct": 99.99999999999997,
+   "stableswap_iasset": 516231.282721
+  },
+  "_worst_pct": 99.99999999999997
+ },
+ "governance": {
+  "epoch": 673,
+  "open_actions": [
+   {
+    "id": 165,
+    "type": "TreasuryWithdrawals",
+    "withdrawal_ada": 600000.0,
+    "expiration_epoch": 675,
+    "drep_yes_pct_of_decisive": 96.59998852896038,
+    "drep_participation_pct": 51.561369074260085
+   },
+   {
+    "id": 164,
+    "type": "TreasuryWithdrawals",
+    "withdrawal_ada": 24995775.0,
+    "expiration_epoch": 675,
+    "drep_yes_pct_of_decisive": 17.73406180191144,
+    "drep_participation_pct": 56.2623065714833
+   },
+   {
+    "id": 167,
+    "type": "TreasuryWithdrawals",
+    "withdrawal_ada": 2317500.0,
+    "expiration_epoch": 677,
+    "drep_yes_pct_of_decisive": 52.47513882526593,
+    "drep_participation_pct": 47.93914832676709
+   },
+   {
+    "id": 166,
+    "type": "TreasuryWithdrawals",
+    "withdrawal_ada": 3120000.0,
+    "expiration_epoch": 677,
+    "drep_yes_pct_of_decisive": 1.4907545867342584,
+    "drep_participation_pct": 45.203035299563375
+   },
+   {
+    "id": 168,
+    "type": "InfoAction",
+    "withdrawal_ada": null,
+    "expiration_epoch": 679,
+    "drep_yes_pct_of_decisive": 4.623304774108124,
+    "drep_participation_pct": 29.730485252389627
+   }
+  ],
+  "decided_counts": {
+   "enacted": 0,
+   "expired": 5,
+   "dropped": 0
+  }
+ },
+ "monetary": {
+  "decay_per_epoch_pct": 0.16103191389780225,
+  "half_life_years": 5.8876688454044,
+  "treasury_accrual_per_epoch_ada": 3621993.709659815
+ },
+ "transcript": [
+  {
+   "heading": "Cold open",
+   "text": "A 25 million ADA treasury ask has been up for a vote since November 16, one of five new proposals since our last governance episode. The 9.6 million ADA treasury ask and the 940 thousand ADA treasury ask ran out of time without passing, and a poll closed. Voting on them closed between November 20 and November 30. It is also time for our six-epoch look at the treasury. Here is how each vote ended, then what is new: its terms, who it touches, and who decides."
+  },
+  {
+   "heading": "Vote closed (1/3)",
+   "text": "The poll \u201cState of the Cardano Developer Ecosystem - 2026 Survey\u201d has closed. An info action changes nothing on the chain and is never enacted; its answer is the tally itself. Its vote closed on November 30. DReps: 24 for, 4 against, 79 abstaining \u2014 weighted by stake, yes holds 99.6 percent of the DRep power that voted yes or no. 56.1 percent of all registered DRep voting power voted on it. Stake pools: 1 for, 1 against, 4 abstaining \u2014 weighted by pool stake, yes holds 76 percent of the stake that voted yes or no. The Constitutional Committee: 2 yes, 0 no, 1 abstaining."
+  },
+  {
+   "heading": "What it was for",
+   "text": "Here is how Cardano Foundation summarises it: \u201cThe State of the Cardano Developer Ecosystem survey is back for 2026! If you build on Cardano, we'd love to hear from you: it takes about 15 minutes. If you don't build on Cardano yourself, you surely know someone who does, so please pass it on. There's nothing to vote on here.\u201d The document was fetched and its bytes checked against the hash the ledger recorded, so it is the version that was actually submitted."
+  },
+  {
+   "heading": "Vote closed (2/3)",
+   "text": "Next. \u201cPFMS: Bringing Government Scale Adoption to Cardano by Trivolve Tech\u201d ran out of time without passing. Its vote closed on November 20. It asked the treasury for 9.6 million ADA, and none of it will be paid. DReps: 56 for, 72 against, 13 abstaining \u2014 weighted by stake, yes holds 50 percent of the DRep power that voted yes or no. 74.1 percent of all registered DRep voting power voted on it. The Constitutional Committee: 5 yes, 0 no. To pass, yes votes had to reach 67 percent of all active DRep voting power, and DReps that did not vote count as no. Counted that way, yes reached about 42 percent, short of the bar."
+  },
+  {
+   "heading": "What it was for",
+   "text": "Here is how Trivolve Tech, Cardano Foundation summarise it: \u201cThis proposal requests a milestone gated treasury withdrawal of 9,600,000 ADA to fund the design, development and deployment of the Police Force Management System (PFMS). PFMS is an evidentiary management system for police forces developed by Trivolve Tech, built as an open source evidence layer for policing and justice systems globally, with an Indian state government as its first deployment.\u201d The document was fetched and its bytes checked against the hash the ledger recorded, so it is the version that was actually submitted."
+  },
+  {
+   "heading": "Vote closed (3/3)",
+   "text": "Next. \u201cAURORA: Open infrastructure for bringing real credit markets to Cardano\u201d ran out of time without passing. Its vote closed on November 20. It asked the treasury for 940 thousand ADA, and none of it will be paid. DReps: 15 for, 97 against, 20 abstaining \u2014 weighted by stake, yes holds 6.4 percent of the DRep power that voted yes or no. 67.6 percent of all registered DRep voting power voted on it. The Constitutional Committee: 0 yes, 5 no. To pass, yes votes had to reach 67 percent of all active DRep voting power, and DReps that did not vote count as no. Counted that way, yes reached about 4.5 percent, short of the bar."
+  },
+  {
+   "heading": "What it was for",
+   "text": "Here is how the proposers summarise it: \u201cAURORA will give Cardano builders shared infrastructure for finding, comparing and verifying individual credit opportunities across compatible lending implementations. Today, each application must build much of this infrastructure separately, increasing integration costs and fragmenting market information.\u201d The document was fetched and its bytes checked against the hash the ledger recorded, so it is the version that was actually submitted."
+  },
+  {
+   "heading": "The proposal",
+   "text": "Now, what is new. On November 16, 2026, a new proposal went up for a vote on Cardano. Its proposers call it \u201cCardano Global Events 2027: Treasury Withdrawal of 24,995,775 ada\u201d. It is a treasury withdrawal. A treasury withdrawal asks to pay ADA out of Cardano's on-chain treasury to the addresses it names. Voting closes when epoch 675 begins, on December 20."
+  },
+  {
+   "heading": "In their words",
+   "text": "Here is how Cardano Foundation summarises it: \u201cThe Cardano Foundation requests 24,995,775 ada (US$4,999,155 at an assumed rate of US$0.20 per ada) to run a single Cardano-branded presence at 12 industry conferences between January and December 2027, each with a side event, four of them hackathons, and to pay for Cardano builders to travel to and take part in those events. The total stays within the US$5 million budget shared earlier with the community. The Foundation will not charge for its own staff time and will make no profit from this proposal.\u201d The document was fetched and its bytes checked against the hash the ledger recorded, so it is the version that was actually submitted."
+  },
+  {
+   "heading": "The money",
+   "text": "The money: 25 million ADA, about 3.09 million dollars at today's price. That is 1.73 percent of the 1.44 billion ADA the treasury holds. The treasury takes in about 264.4 million ADA a year, so this would equal 9.5 percent of a year's income."
+  },
+  {
+   "heading": "Why they say it is needed",
+   "text": "They write: \u201cUntil 2025, Cardano turned up at major industry conferences in pieces. Ecosystem entities, community teams, and individual projects attended separately, each under its own brand. Unlike other major layer 1 ecosystems, Cardano showed up as several small presences instead of one clear one, and many projects could not afford to attend at all.\u201d"
+  },
+  {
+   "heading": "What it would do",
+   "text": "In plain terms, the proposal says the Cardano Foundation would run one shared Cardano booth at 12 industry conferences through 2027, each with a side event, four of them hackathons. It says the budget also pays travel for builders whose projects could not otherwise attend, about 210 trips. The proposal says the ask was sized in dollars: about 5 million, at an assumed 20 cents per ADA. Its biggest single event is TOKEN2049 New York, at 882 thousand dollars, and it says the Foundation adds its own staff time at no cost to the treasury. For scale: of the 70 treasury withdrawal proposals Cardano has passed, 10 asked for more."
+  },
+  {
+   "heading": "How the money is held",
+   "text": "On the ledger, the payout goes to an account controlled by a single key. The proposal says the Foundation administers the money itself. It says the receiving key is a single signature on-chain, with multi-signature controls run inside the Foundation, and that the address is not staked and votes auto-abstain. It says the whole year is withdrawn up front, reported quarterly, and anything unspent goes back. What would show it worked: across the 12 events, their own targets are 9,520 booth contacts and 955 developers engaged. For the last program, they report 8,191 contacts and 1,169 developers."
+  },
+  {
+   "heading": "Who decides",
+   "text": "Who decides? DReps: yes votes must reach 67 percent of active DRep voting power. Abstentions are left out; power that does not vote counts against it. And the Constitutional Committee: 66.7 percent of its members must find it constitutional. Stake pools do not vote on this type of proposal. Voting closes when epoch 675 begins, on December 20."
+  },
+  {
+   "heading": "Votes so far",
+   "text": "Here is the tally so far. DReps: 31 for, 82 against, 15 abstaining \u2014 weighted by stake, yes holds 18 percent of the DRep power that voted yes or no. 56.3 percent of all registered DRep voting power has voted on it. The Constitutional Committee: 1 yes, 0 no. Counted the way Cardano's rules count it, with DRep power that has not voted counting as no, yes holds 9.7 percent of the DRep vote. It needs 67 percent. Even if every DRep yet to vote said yes, it would reach only 51.6 percent, so it can no longer pass on the votes cast so far, unless some of them change. The Constitutional Committee has 1 yes of 7 seats; it needs 5. So on today's votes it would not pass if counted now, with 2 epochs left to vote. Votes can change until it closes."
+  },
+  {
+   "heading": "The proposal",
+   "text": "Next, another new proposal. On November 16, 2026, a new proposal went up for a vote on Cardano. Its proposers call it \u201cMesh SDK Maintenance 2026: the first year of yearly funding\u201d. It is a treasury withdrawal. Voting closes when epoch 675 begins, on December 20."
+  },
+  {
+   "heading": "In their words",
+   "text": "Here is how the proposers summarise it: \u201cThis proposal bootstraps something Cardano doesn't have yet: year-based Treasury funding for maintaining a core developer SDK. Mesh is one of the most used open-source toolkits on Cardano. We used 2026 as the first reference year: we did the work, without dedicated funding, and measured what a year of Mesh maintenance really takes. Now we have the facts to define yearly maintenance proposals: real cost, real output, and reporting DReps can check. This proposal funds the reference year.\u201d The document was fetched and its bytes checked against the hash the ledger recorded, so it is the version that was actually submitted."
+  },
+  {
+   "heading": "The money",
+   "text": "The money: 600 thousand ADA, about 74.1 thousand dollars at today's price. That is 0.04 percent of the 1.44 billion ADA the treasury holds. The treasury takes in about 264.4 million ADA a year, so this would equal 0.2 percent of a year's income."
+  },
+  {
+   "heading": "Why they say it is needed",
+   "text": "They write: \u201cKeeping up with Cardano. Every protocol upgrade and hard fork in the year, including PV12 \"von Bergen\" if it lands in 2026, is supported in a tested Mesh release before it reaches mainnet. Bug fixes and security. Fixing what users report, and reacting quickly when a library Mesh relies on has a security problem or breaks. Regular releases. At least one new version a month, with clear notes on what changed. Data providers.\u201d"
+  },
+  {
+   "heading": "What it would do",
+   "text": "In plain terms, the proposal says it pays the Mesh team for maintaining Mesh, a free, open-source toolkit for building Cardano apps, through 2026, work it says was done without dedicated funding. It asks 600,000 ADA, 50,000 a month, and says that from 2027 Mesh would ask once a year. The proposal says the money pays five named maintainers, with the lead maintainer taking 200,000 ADA, plus a 50,000 ADA pool for community contributors. It says the amount is fixed in ADA, with no contingency line. For scale: of the 70 treasury withdrawal proposals Cardano has passed, 48 asked for more."
+  },
+  {
+   "heading": "How the money is held",
+   "text": "On the ledger, the payout goes to a script that needs 3 of 4 signatures to spend it. The proposal says the ADA goes to a wallet where any payment needs 3 of 4 team members to sign, that the wallet is not staked and votes always-abstain, and that Mesh's own DRep abstains on this vote. It says anything a contributor declines goes back to the treasury. What would show it worked: they say downloads of the main Mesh package reached 311,234 this year to 7 November, against 127,746 in the same months a year earlier. They promise at least one release a month and every protocol upgrade supported before it reaches mainnet."
+  },
+  {
+   "heading": "Who decides",
+   "text": "To pass, DReps need 67 percent of active voting power and the committee must find it constitutional. Stake pools do not vote on this type. Voting closes when epoch 675 begins, on December 20."
+  },
+  {
+   "heading": "Votes so far",
+   "text": "So far, DReps: 93 for, 8 against, 10 abstaining \u2014 weighted by stake, yes holds 96.6 percent of the DRep power that voted yes or no. 51.6 percent of all registered DRep voting power has voted on it. The Constitutional Committee: 0 yes, 1 no. Counted by the rules, yes holds 51.8 percent of the DRep vote. It needs 67 percent. To get there, about 35 percent of the 1.82 billion ADA of DRep power that has not voted would have to vote yes. The Constitutional Committee has 0 yes of 7 seats; it needs 5. So on today's votes it would not pass if counted now, with 2 epochs left to vote. Votes can change until it closes."
+  },
+  {
+   "heading": "Also open (1/2)",
+   "text": "A request for 2.3 million ADA, which its proposers call \u201cWithdraw \u20b32,317,500 for Mithril Protocol continuous development and maintenance\u201d, with 4 epochs left to vote. DReps: 40 for, 28 against, 7 abstaining \u2014 weighted by stake, yes holds 52 percent of the DRep power that voted yes or no. 47.9 percent of all registered DRep voting power has voted on it. The Constitutional Committee: 1 yes, 0 no. Counted the way Cardano's rules count it, with DRep power that has not voted counting as no, yes holds 24.3 percent of the DRep vote. It needs 67 percent. To get there, about 84 percent of the 2.01 billion ADA of DRep power that has not voted would have to vote yes. The Constitutional Committee has 1 yes of 7 seats; it needs 5. So on today's votes it would not pass if counted now, with 4 epochs left to vote. Votes can change until it closes."
+  },
+  {
+   "heading": "Also open (2/2)",
+   "text": "Next, a request for 3.1 million ADA, which its proposers call \u201cWithdraw 3,120,000 ada for Republic Integration: Wallet, & Token Management\u201d, with 4 epochs left to vote. DReps: 3 for, 66 against, 6 abstaining \u2014 weighted by stake, yes holds 1.5 percent of the DRep power that voted yes or no. 45.2 percent of all registered DRep voting power has voted on it. The Constitutional Committee: 1 yes, 0 no. Counted the way Cardano's rules count it, with DRep power that has not voted counting as no, yes holds 0.6 percent of the DRep vote. It needs 67 percent. Even if every DRep yet to vote said yes, it would reach only 54.3 percent, so it can no longer pass on the votes cast so far, unless some of them change. The Constitutional Committee has 1 yes of 7 seats; it needs 5. So on today's votes it would not pass if counted now, with 4 epochs left to vote. Votes can change until it closes."
+  },
+  {
+   "heading": "Also new",
+   "text": "Also new since our last episode: on December 10, 2026, an info action went up for a vote. Its proposers call it \u201c2027 Net Change Limit (NCL) and Domain Spending Allocations\u201d. It is a poll: it changes nothing on the chain and cannot pass or fail, so the tally is its answer. Voting closes when epoch 679 begins, on January 9. DReps: 5 for, 23 against, 6 abstaining \u2014 weighted by stake, yes holds 4.6 percent of the DRep power that voted yes or no. 29.7 percent of all registered DRep voting power has voted on it. Stake pools: 2 for, 0 against \u2014 weighted by pool stake, yes holds 100 percent of the stake that voted yes or no. The Constitutional Committee has not voted on it yet."
+  },
+  {
+   "heading": "All open asks together",
+   "text": "Taken together, four treasury withdrawals are open for a vote right now, asking for 31 million ADA in all. That is 2.15 percent of the treasury, and 11.7 percent of what it takes in over a year, if every one of them passed."
+  },
+  {
+   "heading": "The treasury, last 6 epochs",
+   "text": "Now the treasury over the last six epochs, about 30 days. It holds 1.44 billion ADA, about 178.41 million dollars. That is 21.4 million ADA more than six epochs ago. Nothing was paid out in that time; the balance moved only with the treasury's share of each epoch's new supply."
+  },
+  {
+   "heading": "Where the money went",
+   "text": "These are the most recent days the treasury paid out, and how much. The largest was July 9, when 120 million ADA was paid out across 1 withdrawal. Payouts arrive in lumps, when a vote is enacted, not as a steady drip."
+  },
+  {
+   "heading": "What passed",
+   "text": "Over the last ninety days 5 actions reached an outcome: 0 enacted, 5 expired without passing. Each row gives DRep votes for, against and abstaining, by count and by voting power, and the yes share of the power that voted yes or no, with abstains left out of it. A high yes share can still expire: to pass, the yes vote has to reach a set share of all active DRep voting power, abstentions aside, so a DRep that does not vote counts against it, and where stake pools or the committee also vote, each has its own threshold to clear. The last column gives the stake pools' yes share by stake, then the committee's votes for and against, where either body voted. 2 of the expired were info actions, which records a vote but can never be enacted."
+  },
+  {
+   "heading": "The treasury, as a rate",
+   "text": "Now the longer view. The treasury takes in 3.6 million ADA every epoch \u2014 264.4 million a year \u2014 as its cut of each epoch's rewards: the new ADA released from the reserve, plus transaction fees. Over the last 195 days governance enacted 20 withdrawal payouts totalling 258 million ADA. That is 1.8 times what came in over the same window, and the balance fell 71.5 million ADA. Another 43.1 million ADA was sent straight into the treasury in that window: donations and returned funding. That is one-off money, not income, so the spending rate leaves it out. That outflow is lumpy rather than steady: the single largest epoch was 46 percent of it. More recently, over the last 30 days, the balance held about level, from 1.43 billion ADA to 1.44 billion ADA."
+  },
+  {
+   "heading": "What the balance covers",
+   "text": "Held against that spending rate, without the one-off money, the current balance covers 491 more epochs of spending \u2014 2455 days at the pace of the last 195. That is arithmetic on what has already happened, not a schedule. If the treasury's income keeps shrinking along with the reserve, that falls to 376 epochs \u2014 an assumption, not a measurement. Inflow, outflow and the balance reconcile to within 0.1 percent of the balance. Why it matters: these votes decide how Cardano is run and how its shared treasury is spent, and every one of them is recorded on the chain."
+  },
+  {
+   "heading": "",
+   "text": "No new claim today: this governance episode reports the votes as counted rather than forecasting them. Calls are made in the regular episode, and every one is scored on the scoreboard linked below. This channel reports the votes and takes no side on any proposal. How a vote would end on today's votes is arithmetic, not a forecast. This episode comes back when votes close or new ones go up. That is the news as it happened, measured on the chain. The full treasury and voting data is free on our site, linked below."
+  }
+ ],
+ "_note": "Compact record of the figures used in this episode."
+}
