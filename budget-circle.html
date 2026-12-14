@@ -1,0 +1,267 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Draw the circle: a DRep budget worksheet — The Cardano Record</title>
+<meta name="description" content="Set an NCL ambition, cut it into wedges, rank what goes inside each, and publish your budget thesis to your delegators."><meta property="og:title" content="Draw the circle: a DRep budget worksheet — The Cardano Record"><meta property="og:description" content="Set an NCL ambition, cut it into wedges, rank what goes inside each, and publish your budget thesis to your delegators.">
+<!-- HEAD --><meta name="color-scheme" content="light dark"><meta name="theme-color" content="#FAF8F4" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0E1420" media="(prefers-color-scheme: dark)"><link rel="icon" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="preload" href="fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin><script>try{var t=localStorage.getItem('cr-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script><link rel="stylesheet" href="_style.css?v=20261005"><script src="_site.js?v=20261005" defer></script><!-- /HEAD -->
+<!-- GC --><script data-goatcounter="https://cardanorecord.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script><!-- /GC --></head><body>
+<nav class="nav"><div class="in"><a class="brand" href="index.html"><span class="mk"><img src="ellie-avatar.jpg" alt="" width="30" height="30"></span><span class="wm">The Cardano Record</span></a><div class="links" id="navlinks"><a class="l" href="scoreboard.html">Scoreboard</a><a class="l" href="episodes.html">Episodes</a><details class="dd on"><summary>Dashboards</summary><div class="ddm"><a href="risk.html">Lending risk<span>Indigo CDP book, liquidation map, Liqwid</span></a><a href="governance.html">Governance<span>Stake-weighted votes and the treasury</span></a><a href="strike.html">Strike Finance<span>Volume, cross-venue gaps, funding</span></a><a href="budget-circle.html" class="on" aria-current="page">Draw the circle<span>A DRep budget worksheet for the NCL</span></a></div></details><a class="l mob" href="risk.html">Lending risk</a><a class="l mob" href="governance.html">Governance</a><a class="l mob" href="strike.html">Strike Finance</a><a class="l mob on" href="budget-circle.html">Draw the circle</a><a class="l" href="league.html">League</a><a class="l" href="ask.html">Ask Ellie</a><a class="l" href="services.html">Services</a></div><div class="tools"><button class="iconbtn themebtn" type="button" data-mode="auto" aria-label="Theme"><svg data-i="auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor" stroke="none"/></svg><svg data-i="light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M2.5 12H5M19 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg><svg data-i="dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button><a class="cta" href="https://forms.gle/BsqdFgrS8jUHGkBc8">Join<span class="long"> the waitlist</span></a><button class="iconbtn menubtn" type="button" aria-label="Menu" aria-controls="navlinks" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div></div></nav>
+<style>
+.wrap{max-width:1180px;margin:0 auto;padding:40px max(4vw,16px) 64px}
+.top h1{font:600 clamp(34px,5vw,50px)/1.05 var(--serif);letter-spacing:-.015em;margin:10px 0 10px}
+.lede{max-width:720px;color:var(--ink2);font-size:17px}
+.src{color:var(--dim);font-size:14px;margin-top:8px}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px;align-items:center;margin:26px 0 8px;
+  background:radial-gradient(120% 140% at 0% 0%,var(--hero-glow),transparent 60%),var(--card-bg);border:1px solid var(--line);border-radius:var(--r);padding:24px}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+#pie{width:100%;max-width:460px;display:block;margin:0 auto}
+.amb label{font-weight:600;display:block;margin-bottom:6px}
+.big{font:700 clamp(36px,6vw,54px)/1 var(--mono);letter-spacing:-.04em}
+.big small{font-size:.4em;color:var(--muted);letter-spacing:0;margin-left:6px}
+input[type=range]{width:100%;accent-color:var(--accent);height:44px}
+.ctx{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:12px}
+.ctx div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.ctx b{display:block;font:700 19px/1.2 var(--mono)}
+.ctx span{font-size:13px;color:var(--muted)}
+.mode{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.mode button{flex:1 1 120px}
+button,.btn{font:600 15px/1.2 var(--sans);min-height:44px;padding:10px 14px;border-radius:var(--r-btn);border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--accent)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button.on{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+button.sm{min-height:36px;padding:6px 10px;font-size:14px}
+button.pri{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+input[type=text],input[type=number],textarea,select{font:16px/1.4 var(--sans);color:var(--ink);background:var(--surface);border:1px solid var(--line-strong);border-radius:8px;padding:9px 10px;width:100%}
+textarea{min-height:84px;resize:vertical}
+section.step{border-top:1px solid var(--line);padding-top:26px;margin-top:30px}
+section.step h2{font:600 clamp(24px,3vw,30px)/1.15 var(--serif);margin:0 0 6px}
+.why{color:var(--muted);max-width:720px;margin:0 0 16px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:820px){.g3{grid-template-columns:minmax(0,1fr)}}
+.g3 label{font-weight:600;font-size:15px;display:block;margin-bottom:6px}
+.wl{display:flex;flex-direction:column;gap:8px}
+.wr{display:grid;grid-template-columns:18px minmax(0,1fr) 92px 120px 40px;gap:8px;align-items:center}
+.sw{width:16px;height:16px;border-radius:4px}
+.wada{font:600 14px var(--mono);text-align:right;color:var(--ink2)}
+.sum{margin-top:10px;font-weight:600}
+.sum.bad{color:var(--miss)} .sum.ok{color:var(--hit)}
+.wedge{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:14px}
+.wedge h3{margin:0;font:600 19px/1.3 var(--sans);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.wedge h3 .wada{margin-left:auto}
+.fill{height:12px;border-radius:6px;background:var(--accent-tint);overflow:hidden;display:flex;margin:10px 0 12px}
+.fill i{display:block;height:12px}
+.ir{display:grid;grid-template-columns:28px minmax(0,1fr) 130px auto auto;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line-soft)}
+.ir .rk{font:700 15px var(--mono);color:var(--dim);text-align:center}
+.ir .ctl{display:flex;gap:4px}
+.tag{font:600 13px var(--sans);padding:3px 8px;border-radius:999px;white-space:nowrap}
+.t-f{background:var(--hit-tint);color:var(--hit)} .t-p{background:var(--warn-tint);color:var(--warn)} .t-o{background:var(--miss-tint);color:var(--miss)}
+.ex{font-size:13px;color:var(--warm-ink);display:flex;gap:6px;align-items:center}
+@media(max-width:640px){.wr{grid-template-columns:16px minmax(0,1fr) 78px 40px}.wr .wada{display:none}
+ .ir{grid-template-columns:24px minmax(0,1fr) 110px;}.ir .ctl,.ir .tg{grid-column:2/-1}}
+.cmp{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.cb{display:grid;grid-template-columns:minmax(90px,170px) minmax(0,1fr) minmax(80px,auto);gap:10px;align-items:center;font-size:15px}
+.cb .t{height:16px;border-radius:0 4px 4px 0;background:var(--line-strong)}
+.cb.me .t{background:var(--accent)}
+.cr{display:grid;grid-template-columns:minmax(0,1fr) 150px minmax(0,1.3fr) 40px;gap:8px;margin-bottom:8px}
+@media(max-width:640px){.cr{grid-template-columns:minmax(0,1fr) 120px 40px}.cr .cs{grid-column:1/-1}}
+pre.out{white-space:pre-wrap;background:var(--surface2);border:1px solid var(--line);border-radius:var(--r);padding:16px;font:14px/1.55 var(--mono);max-height:520px;overflow:auto}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.note{color:var(--dim);font-size:14px}
+.sample{display:inline-block;background:var(--warm-bg);border:1px solid var(--warm-line);color:var(--warm-ink);border-radius:999px;padding:3px 12px;font-size:13px;font-weight:600}
+</style>
+
+<main class="wrap">
+<header class="top">
+<h1>Draw the circle</h1>
+<p class="lede">A budget-season worksheet for DReps. Pick an ambition, cut it into wedges, rank what goes inside each wedge, then publish the thesis to the people who delegate to you. Disagreeing with a number is easy; this asks what you would do instead.</p>
+<p class="src">Method from Charles Hoskinson, <a href="https://www.youtube.com/live/iH0elX1jNWA">“Drawing Circles and the NCL”</a>, 11 Dec 2026. The Cardano Record takes no side on any proposal: the circle you draw is yours. Everything stays in this browser.</p>
+</header>
+
+<div class="hero">
+<svg id="pie" viewBox="0 0 400 400" role="img" aria-label="Your budget circle"></svg>
+<div class="amb">
+<span class="sample" id="samplebadge">Example circle: replace with your own</span>
+<label for="ncl" style="margin-top:12px">Ambition: the size of the circle (NCL)</label>
+<div class="big"><span id="nclv">300M</span><small>ADA</small></div>
+<input type="range" id="ncl" min="50" max="1000" step="10" value="300" aria-label="Net change limit in millions of ADA">
+<div class="mode" role="group" aria-label="Macro stance">
+<button type="button" data-m="turtle">Turtle up</button><button type="button" data-m="steady">Steady</button><button type="button" data-m="chase">Chase it</button>
+</div>
+<p class="note" id="modenote"></p>
+<div class="ctx">
+<div><b id="c1"></b><span>of the treasury</span></div>
+<div><b id="c2"></b><span>of a year's inflow</span></div>
+<div><b id="c3"></b><span>left in the treasury</span></div>
+</div>
+<p class="note">Treasury 1.445B ADA at epoch 673; inflow about 3.62M ADA an epoch, so about 264M a year (73 epochs). Source: local Cardano node + db-sync. A year's inflow moves with fees and reserves.</p>
+</div>
+</div>
+
+<section class="step" id="vision">
+<h2>Start from where Cardano should be in 2030</h2>
+<p class="why">Vision, then goals, then strategy. Your macro view for 2027 sets how much risk to take: bullish means spend to chase it, bearish means the minimum that keeps the technology moving and preserves options.</p>
+<div class="g3">
+<div><label for="v">Vision</label><textarea id="v" placeholder="What does Cardano want to be when it grows up? Which markets, which customers, world class at what?"></textarea></div>
+<div><label for="go">Goals</label><textarea id="go" placeholder="What has to be true by 2030? What evidence ties each goal to the outcome you want?"></textarea></div>
+<div><label for="st">Strategy and 2027 macro</label><textarea id="st" placeholder="Will crypto be stronger or weaker in 2027? Where are the threats and where are the openings?"></textarea></div>
+</div>
+</section>
+
+<section class="step" id="wedges">
+<h2>Cut the circle into wedges</h2>
+<p class="why">Each wedge is a share of the ambition and a hard ceiling. A legal-heavy circle says you expect lawsuits; a big science slice says you want a research edge. The shape is your opinion of the macro and the strategy.</p>
+<div class="wl" id="wl"></div>
+<div class="row"><button type="button" id="addw">Add a wedge</button><button type="button" id="norm">Scale to 100%</button></div>
+<p class="sum" id="sum"></p>
+</section>
+
+<section class="step" id="rank">
+<h2>Rank what goes inside each wedge</h2>
+<p class="why">Order by priority and the money fills from the top until the wedge runs out. Ask of each item: if this failed, would it be existential for the whole ecosystem? Those go first. An ask larger than its whole wedge has to argue it deserves more than everything else in the category.</p>
+<div id="ranks"></div>
+</section>
+
+<section class="step" id="compare">
+<h2>Hold it up against other circles</h2>
+<p class="why">Estimate what other ecosystems spend in a year from public data (foundation reports, grants, treasury votes), then ask whether your ambition and your wedges are in line. Enter only figures you can source.</p>
+<div id="cl"></div>
+<div class="row"><button type="button" id="addc">Add an ecosystem</button></div>
+<div class="cmp" id="cmp"></div>
+</section>
+
+<section class="step" id="ask">
+<h2>Questions for anyone asking for money</h2>
+<p class="why">Send this before the call. With the circle on the table, a no is about the envelope, not the person.</p>
+<div class="row"><button type="button" class="pri" data-copy="qa">Copy questions</button></div>
+<pre class="out" id="qa"></pre>
+</section>
+
+<section class="step" id="thesis">
+<h2>Publish your thesis</h2>
+<p class="why">Your delegators have a right to know where your mind is. Better still, sign it with other DReps as a joint letter: a coalition converges faster than one voice.</p>
+<div class="row"><button type="button" class="pri" data-copy="th">Copy thesis</button><span class="note" id="copied" aria-live="polite"></span></div>
+<pre class="out" id="th"></pre>
+<details><summary>Save or load your circle as text</summary>
+<p class="note">Your circle saves in this browser automatically. To move it, copy this text and paste it on another device.</p>
+<textarea id="js" style="min-height:140px;font-family:var(--mono);font-size:14px"></textarea>
+<div class="row"><button type="button" data-copy="js">Copy</button><button type="button" id="load">Load pasted text</button><button type="button" id="reset">Start from the example</button><button type="button" id="undo">Undo</button></div>
+</details>
+</section>
+</main>
+
+<script>
+{
+const TREAS=1444.573, INFLOW=264.4;
+const COLS=['#2F6FB8','#B96F32','#1B8F62','#7A5BB5','#C23A4D','#A86F06','#2E8E9E','#6E7A90','#4F8BD0','#8F5220'];
+const MODES={turtle:{n:180,t:'Turtle: spend the minimum that keeps the technology moving and preserves options.'},
+ steady:{n:300,t:'Steady: fund the core fully, grow carefully where the evidence is.'},
+ chase:{n:550,t:'Chase it: you expect a strong 2027 and want to be positioned when it comes.'}};
+const EX={sample:true,ncl:300,mode:'steady',v:'',go:'',st:'',
+ w:[{n:'Core development',p:33,i:[{n:'Node, security and releases',a:45,x:true},{n:'Formal methods and audits',a:20,x:false},{n:'New language tooling',a:30,x:false},{n:'Developer experience',a:15,x:false}]},
+  {n:'Science and research',p:12,i:[{n:'Post-quantum readiness',a:18,x:false},{n:'Scaling research',a:15,x:false}]},
+  {n:'Marketing',p:15,i:[{n:'Coordinated global campaign',a:30,x:false},{n:'Regional campaigns',a:20,x:false}]},
+  {n:'Events',p:8,i:[{n:'One flagship summit, joint bid',a:15,x:false},{n:'Community meetups',a:10,x:false}]},
+  {n:'Ecosystem and adoption',p:20,i:[{n:'Builder grants',a:35,x:false},{n:'Stablecoin and liquidity',a:30,x:false}]},
+  {n:'Legal and defence',p:7,i:[{n:'Legal defence fund',a:12,x:true},{n:'Policy and regulators',a:10,x:false}]},
+  {n:'Governance operations',p:5,i:[{n:'Budget process and oversight',a:8,x:true},{n:'Audits of treasury spend',a:6,x:false}]}],
+ c:[{n:'Ecosystem A',a:0,s:''},{n:'Ecosystem B',a:0,s:''}]};
+const K='cr-budget-circle-v1';
+let S, hist=[];
+try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
+if(!S||!Array.isArray(S.w))S=structuredClone(EX);
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fm=m=>m>=1000?(m/1000).toFixed(2).replace(/\.?0+$/,'')+'B':(Math.round(m*10)/10)+'M';
+const tot=()=>S.w.reduce((a,w)=>a+(+w.p||0),0);
+const wada=w=>S.ncl*(+w.p||0)/100;
+function snap(){hist.push(JSON.stringify(S));if(hist.length>50)hist.shift()}
+function save(){S.sample=false;$('samplebadge').hidden=true;try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
+function fill(w){let left=wada(w);return w.i.map(it=>{const a=+it.a||0,g=Math.max(0,Math.min(a,left));left-=g;return{...it,g,st:g>=a&&a>0?'f':g>0?'p':'o'}})}
+
+function pie(){
+ const T=tot()||1;let a0=-Math.PI/2,h='';
+ S.w.forEach((w,k)=>{const f=(+w.p||0)/T;if(f<=0)return;const a1=a0+f*2*Math.PI,R=190,r=104,
+  p=(rr,a)=>(200+rr*Math.cos(a)).toFixed(1)+' '+(200+rr*Math.sin(a)).toFixed(1),lg=a1-a0>Math.PI?1:0;
+  h+=`<path d="M${p(R,a0)}A${R} ${R} 0 ${lg} 1 ${p(R,a1)}L${p(r,a1)}A${r} ${r} 0 ${lg} 0 ${p(r,a0)}Z" fill="${COLS[k%COLS.length]}" stroke="var(--bg)" stroke-width="3"><title>${esc(w.n)}: ${w.p}% = ${fm(wada(w))} ADA</title></path>`;
+  if(f>=.06){const m=(a0+a1)/2,x=200+147*Math.cos(m),y=200+147*Math.sin(m);h+=`<text x="${x}" y="${y+5}" text-anchor="middle" fill="#fff" style="font:700 15px var(--mono)">${Math.round(w.p)}%</text>`}
+  a0=a1});
+ h+=`<text x="200" y="194" text-anchor="middle" style="font:700 34px var(--mono);fill:var(--ink)">${fm(S.ncl)}</text><text x="200" y="222" text-anchor="middle" style="font:500 15px var(--sans);fill:var(--muted)">ADA ambition</text>`;
+ $('pie').innerHTML=h}
+
+function top(){
+ $('ncl').value=S.ncl;$('nclv').textContent=fm(S.ncl);
+ $('c1').textContent=(S.ncl/TREAS*100).toFixed(1)+'%';$('c2').textContent=(S.ncl/INFLOW*100).toFixed(0)+'%';$('c3').textContent=fm(TREAS-S.ncl);
+ document.querySelectorAll('.mode button').forEach(b=>b.classList.toggle('on',b.dataset.m===S.mode));
+ $('modenote').textContent=MODES[S.mode]?.t||'';$('samplebadge').hidden=!S.sample}
+
+function wedges(){
+ $('wl').innerHTML=S.w.map((w,k)=>`<div class="wr"><i class="sw" style="background:${COLS[k%COLS.length]}"></i>
+ <input type="text" id="wn${k}" data-k="${k}" data-f="n" value="${esc(w.n)}" aria-label="Wedge name">
+ <input type="number" id="wp${k}" data-k="${k}" data-f="p" value="${w.p}" min="0" max="100" step="1" aria-label="Percent of the circle">
+ <span class="wada" id="wa${k}">${fm(wada(w))} ADA</span>
+ <button type="button" class="sm" data-delw="${k}" aria-label="Remove wedge">✕</button></div>`).join('');sum()}
+function sum(){const t=tot();$('sum').textContent=Math.abs(t-100)<.01?'The wedges add up to 100%.':`The wedges add up to ${Math.round(t*10)/10}%, not 100%. The circle is drawn to scale; ADA figures use the raw percentages.`;$('sum').className='sum '+(Math.abs(t-100)<.01?'ok':'bad');
+ S.w.forEach((w,k)=>{const e=$('wa'+k);if(e)e.textContent=fm(wada(w))+' ADA'})}
+
+function ranks(){
+ $('ranks').innerHTML=S.w.map((w,k)=>{const F=fill(w),cap=wada(w)||1,ask=F.reduce((a,x)=>a+(+x.a||0),0);
+ return `<div class="wedge"><h3><i class="sw" style="background:${COLS[k%COLS.length]}"></i>${esc(w.n)}<span class="wada">${fm(wada(w))} ADA · asked ${fm(ask)}</span></h3>
+ <div class="fill">${F.map((x,j)=>`<i style="width:${x.g/cap*100}%;background:${COLS[k%COLS.length]};opacity:${1-j*.12}" title="${esc(x.n)}"></i>`).join('')}</div>
+ ${F.map((x,j)=>`<div class="ir"><span class="rk">${j+1}</span>
+ <input type="text" id="in${k}_${j}" data-k="${k}" data-j="${j}" data-f="n" value="${esc(x.n)}" aria-label="Item">
+ <input type="number" id="ia${k}_${j}" data-k="${k}" data-j="${j}" data-f="a" value="${x.a}" min="0" step="1" aria-label="Ask in millions of ADA">
+ <span class="tg"><span class="tag t-${x.st}">${x.st==='f'?'Funded':x.st==='p'?'Partly, '+fm(x.g):'Out'}</span>${(+x.a)>wada(w)?' <span class="tag t-o">Bigger than the wedge</span>':''}</span>
+ <span class="ctl"><label class="ex"><input type="checkbox" data-k="${k}" data-j="${j}" data-f="x" ${x.x?'checked':''}> Existential</label>
+ <button type="button" class="sm" data-mv="${k},${j},-1" aria-label="Move up">↑</button><button type="button" class="sm" data-mv="${k},${j},1" aria-label="Move down">↓</button><button type="button" class="sm" data-deli="${k},${j}" aria-label="Remove">✕</button></span></div>`).join('')}
+ <div class="row"><button type="button" class="sm" data-addi="${k}">Add an item</button><span class="note">Asks in millions of ADA.</span></div></div>`}).join('')}
+
+function comps(){
+ $('cl').innerHTML=S.c.map((c,k)=>`<div class="cr"><input type="text" id="cn${k}" data-c="${k}" data-f="n" value="${esc(c.n)}" aria-label="Ecosystem">
+ <input type="number" id="ca${k}" data-c="${k}" data-f="a" value="${c.a||''}" min="0" placeholder="M ADA-equiv / yr" aria-label="Yearly spend, millions of ADA equivalent">
+ <input type="text" class="cs" id="cs${k}" data-c="${k}" data-f="s" value="${esc(c.s)}" placeholder="Source" aria-label="Source">
+ <button type="button" class="sm" data-delc="${k}" aria-label="Remove">✕</button></div>`).join('');cmp()}
+function cmp(){const rows=[{n:'Your circle',a:S.ncl,me:1},...S.c.filter(c=>+c.a>0)],mx=Math.max(...rows.map(r=>+r.a));
+ $('cmp').innerHTML=rows.map(r=>`<div class="cb${r.me?' me':''}"><span>${esc(r.n)}</span><i class="t" style="width:${+r.a/mx*100}%"></i><b>${fm(+r.a)}</b></div>`).join('')+(rows.length<2?'<p class="note">Add a sourced figure to see the comparison.</p>':'')}
+
+function texts(){
+ const ws=S.w.map(w=>`  ${w.n}: ${w.p}% (${fm(wada(w))} ADA)`).join('\n');
+ $('qa').textContent=`My circle for this budget season: ${fm(S.ncl)} ADA.\n${ws}\n\n1. Which wedge does your proposal belong in?\n2. How does it serve the vision for Cardano in 2030: not at all, a little, or a lot? Make the case.\n3. Which goal and which part of the strategy does it move, and how will we know?\n4. Where would you rank it inside its wedge, and what ranks above it?\n5. If it were not done, would anything existential break for the whole ecosystem?\n6. Your ask against the wedge: why should it take that share of the envelope?\n7. Could you bid for the wedge with others as a consortium at one price?\n8. What do comparable teams on other chains charge for the same work and quality?\n9. What does it cost if the 2027 market is weaker than you expect, and what is the smaller version?`;
+ const r=S.w.map(w=>{const F=fill(w);return `${w.n}, ${w.p}% = ${fm(wada(w))} ADA\n`+F.map((x,j)=>`  ${j+1}. ${x.n}${x.x?' (existential)':''}: ask ${fm(+x.a||0)}, ${x.st==='f'?'funded':x.st==='p'?'partly funded at '+fm(x.g):'not funded'}`).join('\n')}).join('\n\n');
+ const cs=S.c.filter(c=>+c.a>0).map(c=>`  ${c.n}: about ${fm(+c.a)} ADA-equivalent a year${c.s?' ('+c.s+')':''}`).join('\n');
+ $('th').textContent=`MY BUDGET CIRCLE, ${new Date().getFullYear()+1} SEASON\n\nStance: ${MODES[S.mode]?.t||''}\nAmbition (NCL): ${fm(S.ncl)} ADA, ${(S.ncl/TREAS*100).toFixed(1)}% of the treasury and ${(S.ncl/INFLOW*100).toFixed(0)}% of a year's inflow.\n\nVISION\n${S.v||'(not written yet)'}\n\nGOALS\n${S.go||'(not written yet)'}\n\nSTRATEGY AND 2027 MACRO\n${S.st||'(not written yet)'}\n\nTHE CIRCLE\n${r}${cs?'\n\nCOMPARED WITH\n'+cs:''}\n\nMethod: draw the circle, rank inside each wedge, fill from the top (after "Drawing Circles and the NCL", Charles Hoskinson, 11 Dec 2026).`;
+ if(document.activeElement!==$('js'))$('js').value=JSON.stringify(S,null,1)}
+
+function all(){top();pie();wedges();ranks();comps();texts()}
+function soft(){top();pie();sum();texts()}
+
+document.addEventListener('input',ev=>{const t=ev.target,d=t.dataset;
+ if(t.id==='ncl'){S.ncl=+t.value;save();soft();ranksKeep();return}
+ if(['v','go','st'].includes(t.id)){S[t.id]=t.value;save();texts();return}
+ if(d.c!==undefined){S.c[+d.c][d.f]=d.f==='a'?+t.value:t.value;save();cmp();texts();return}
+ if(d.k===undefined)return;
+ if(d.j!==undefined){const it=S.w[+d.k].i[+d.j];it[d.f]=d.f==='x'?t.checked:d.f==='a'?+t.value:t.value;save();ranksKeep();texts();return}
+ S.w[+d.k][d.f]=d.f==='p'?+t.value:t.value;save();soft();ranksKeep()});
+document.addEventListener('focusin',ev=>{if(ev.target.matches('input,textarea'))snap()});
+function ranksKeep(){const a=document.activeElement,id=a&&a.id,s=a&&a.selectionStart;ranks();if(id&&$(id)&&$(id)!==a){$(id).focus();try{$(id).setSelectionRange(s,s)}catch(e){}}}
+document.addEventListener('click',async ev=>{const b=ev.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.copy){try{await navigator.clipboard.writeText($(d.copy).value??$(d.copy).textContent);$('copied').textContent='Copied.'}catch(e){$('copied').textContent='Copy was blocked: select the text and copy it.'}return}
+ if(b.id==='undo'){if(hist.length){S=JSON.parse(hist.pop());save();all()}return}
+ snap();
+ if(d.m){S.mode=d.m;S.ncl=MODES[d.m].n}
+ else if(b.id==='addw')S.w.push({n:'New wedge',p:0,i:[]});
+ else if(b.id==='norm'){const t=tot();if(t>0)S.w.forEach(w=>w.p=Math.round(w.p/t*1000)/10)}
+ else if(d.delw)S.w.splice(+d.delw,1);
+ else if(d.addi)S.w[+d.addi].i.push({n:'New item',a:0,x:false});
+ else if(d.deli){const[k,j]=d.deli.split(',').map(Number);S.w[k].i.splice(j,1)}
+ else if(d.mv){const[k,j,m]=d.mv.split(',').map(Number),L=S.w[k].i,n=j+m;if(n<0||n>=L.length)return;[L[j],L[n]]=[L[n],L[j]]}
+ else if(b.id==='addc')S.c.push({n:'',a:0,s:''});
+ else if(d.delc)S.c.splice(+d.delc,1);
+ else if(b.id==='load'){try{const o=JSON.parse($('js').value);if(!Array.isArray(o.w))throw 0;S=o}catch(e){$('copied').textContent='That text is not a saved circle.';return}}
+ else if(b.id==='reset'){S=structuredClone(EX);try{localStorage.removeItem(K)}catch(e){};all();return}
+ else{hist.pop();return}
+ save();all()});
+['v','go','st'].forEach(k=>$(k).value=S[k]||'');
+all();
+}
+</script>
+
+</body></html>
