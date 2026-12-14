@@ -66,6 +66,7 @@ section.step h2{font:600 clamp(24px,3vw,30px)/1.15 var(--serif);margin:0 0 6px}
 pre.out{white-space:pre-wrap;background:var(--surface2);border:1px solid var(--line);border-radius:var(--r);padding:16px;font:14px/1.55 var(--mono);max-height:520px;overflow:auto}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0}
 .note{color:var(--dim);font-size:14px}
+.exp{margin:18px 0 8px;max-width:560px}.exp label[for=nm]{font-weight:600;display:block;margin-bottom:6px}label.btn{display:inline-flex;align-items:center}
 .sample{display:inline-block;background:var(--warm-bg);border:1px solid var(--warm-line);color:var(--warm-ink);border-radius:999px;padding:3px 12px;font-size:13px;font-weight:600}
 </style>
 
@@ -73,7 +74,7 @@ pre.out{white-space:pre-wrap;background:var(--surface2);border:1px solid var(--l
 <header class="top">
 <h1>Draw the circle</h1>
 <p class="lede">A budget-season worksheet for DReps. Pick an ambition, cut it into wedges, rank what goes inside each wedge, then publish the thesis to the people who delegate to you. Disagreeing with a number is easy; this asks what you would do instead.</p>
-<p class="src">Method from Charles Hoskinson, <a href="https://www.youtube.com/live/iH0elX1jNWA">“Drawing Circles and the NCL”</a>, 11 Dec 2026. The Cardano Record takes no side on any proposal: the circle you draw is yours. Everything stays in this browser.</p>
+<p class="src">Method from Charles Hoskinson, <a href="https://www.youtube.com/live/iH0elX1jNWA">“Drawing Circles and the NCL”</a>, 11 Dec 2026. The Cardano Record takes no side on any proposal: the circle you draw is yours. Everything stays in this browser until you download or copy it.</p>
 </header>
 
 <div class="hero">
@@ -139,6 +140,10 @@ pre.out{white-space:pre-wrap;background:var(--surface2);border:1px solid var(--l
 <h2>Publish your thesis</h2>
 <p class="why">Your delegators have a right to know where your mind is. Better still, sign it with other DReps as a joint letter: a coalition converges faster than one voice.</p>
 <div class="row"><button type="button" class="pri" data-copy="th">Copy thesis</button><span class="note" id="copied" aria-live="polite"></span></div>
+<div class="exp"><label for="nm">Name on the image</label><input type="text" id="nm" maxlength="40" placeholder="Your DRep name, or leave blank">
+<div class="row"><button type="button" class="pri" id="dlpng">Download image (PNG)</button><button type="button" id="dljson">Download file (.json)</button>
+<label class="btn" for="ldfile">Load a file</label><input type="file" id="ldfile" accept=".json,application/json" hidden></div>
+<p class="note">The image is a 1200×675 card sized for X, ready to post with your thesis.</p></div>
 <pre class="out" id="th"></pre>
 <details><summary>Save or load your circle as text</summary>
 <p class="note">Your circle saves in this browser automatically. To move it, copy this text and paste it on another device.</p>
@@ -230,12 +235,36 @@ function texts(){
  $('th').textContent=`MY BUDGET CIRCLE, ${new Date().getFullYear()+1} SEASON\n\nStance: ${MODES[S.mode]?.t||''}\nAmbition (NCL): ${fm(S.ncl)} ADA, ${(S.ncl/TREAS*100).toFixed(1)}% of the treasury and ${(S.ncl/INFLOW*100).toFixed(0)}% of a year's inflow.\n\nVISION\n${S.v||'(not written yet)'}\n\nGOALS\n${S.go||'(not written yet)'}\n\nSTRATEGY AND 2027 MACRO\n${S.st||'(not written yet)'}\n\nTHE CIRCLE\n${r}${cs?'\n\nCOMPARED WITH\n'+cs:''}\n\nMethod: draw the circle, rank inside each wedge, fill from the top (after "Drawing Circles and the NCL", Charles Hoskinson, 11 Dec 2026).`;
  if(document.activeElement!==$('js'))$('js').value=JSON.stringify(S,null,1)}
 
+function dl(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}
+async function png(){
+ try{await document.fonts.ready}catch(e){}
+ const c=document.createElement('canvas');c.width=2400;c.height=1350;const x=c.getContext('2d');x.scale(2,2);
+ const ink='#16202E',mut='#55627A',dim='#7A8596',bg='#FAF8F4';
+ x.fillStyle=bg;x.fillRect(0,0,1200,675);
+ const T=tot()||1,cx=320,cy=337,R=255,r=138;let a0=-Math.PI/2;
+ S.w.forEach((w,k)=>{const f=(+w.p||0)/T;if(f<=0)return;const a1=a0+f*2*Math.PI;x.beginPath();x.arc(cx,cy,R,a0,a1);x.arc(cx,cy,r,a1,a0,true);x.closePath();x.fillStyle=COLS[k%COLS.length];x.fill();x.lineWidth=4;x.strokeStyle=bg;x.stroke();a0=a1});
+ x.textAlign='center';x.fillStyle=ink;x.font='700 52px "JetBrains Mono",monospace';x.fillText(fm(S.ncl),cx,cy+10);
+ x.fillStyle=mut;x.font='500 20px Inter,sans-serif';x.fillText('ADA ambition',cx,cy+44);
+ x.textAlign='left';const L=640,RW=500;
+ x.fillStyle=ink;x.font='650 18px Inter,sans-serif';x.fillText('The Cardano Record · Draw the circle',L,70);
+ const nm=(S.name||'').trim(),title=nm?nm+"'s budget circle":'My budget circle';let fs=44;x.font=`600 ${fs}px Newsreader,Georgia,serif`;while(x.measureText(title).width>RW&&fs>26){fs-=2;x.font=`600 ${fs}px Newsreader,Georgia,serif`}
+ x.fillText(title,L,128);
+ x.fillStyle=mut;x.font='400 19px Inter,sans-serif';const st=(MODES[S.mode]?.t||'').split(':')[0];
+ x.fillText(`${fm(S.ncl)} ADA · ${(S.ncl/TREAS*100).toFixed(1)}% of the treasury${st?' · '+st:''}`,L,166);
+ const ws=S.w.filter(w=>+w.p>0),n=ws.length,rh=Math.min(44,400/Math.max(n,1)),fz=Math.min(20,rh*0.5);
+ ws.forEach((w,j)=>{const k=S.w.indexOf(w),y=205+j*rh;x.fillStyle=COLS[k%COLS.length];x.fillRect(L,y+rh/2-8,16,16);
+  x.fillStyle=ink;x.font=`400 ${fz}px Inter,sans-serif`;let t=w.n;while(x.measureText(t).width>RW-120&&t.length>3)t=t.slice(0,-2);if(t!==w.n)t=t.trimEnd()+'…';x.fillText(t,L+30,y+rh/2+fz*0.35);
+  x.textAlign='right';x.font=`700 ${fz}px "JetBrains Mono",monospace`;x.fillText(Math.round(w.p*10)/10+'%',L+RW,y+rh/2+fz*0.35);x.textAlign='left';
+  x.fillStyle='#E4DFD5';x.fillRect(L,y+rh-1,RW,1)});
+ x.fillStyle=dim;x.font='400 15px Inter,sans-serif';x.fillText('Draw yours: cardanorecord.com/budget-circle.html',L,640);
+ c.toBlob(b=>{if(b)dl(b,'budget-circle.png')},'image/png')}
 function all(){top();pie();wedges();ranks();comps();texts()}
 function soft(){top();pie();sum();texts()}
 
 document.addEventListener('input',ev=>{const t=ev.target,d=t.dataset;
  if(t.id==='ncl'){S.ncl=+t.value;save();soft();ranksKeep();return}
  if(['v','go','st'].includes(t.id)){S[t.id]=t.value;save();texts();return}
+ if(t.id==='nm'){S.name=t.value;save();return}
  if(d.c!==undefined){S.c[+d.c][d.f]=d.f==='a'?+t.value:t.value;save();cmp();texts();return}
  if(d.k===undefined)return;
  if(d.j!==undefined){const it=S.w[+d.k].i[+d.j];it[d.f]=d.f==='x'?t.checked:d.f==='a'?+t.value:t.value;save();ranksKeep();texts();return}
@@ -244,6 +273,8 @@ document.addEventListener('focusin',ev=>{if(ev.target.matches('input,textarea'))
 function ranksKeep(){const a=document.activeElement,id=a&&a.id,s=a&&a.selectionStart;ranks();if(id&&$(id)&&$(id)!==a){$(id).focus();try{$(id).setSelectionRange(s,s)}catch(e){}}}
 document.addEventListener('click',async ev=>{const b=ev.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.copy){try{await navigator.clipboard.writeText($(d.copy).value??$(d.copy).textContent);$('copied').textContent='Copied.'}catch(e){$('copied').textContent='Copy was blocked: select the text and copy it.'}return}
+ if(b.id==='dlpng'){png();return}
+ if(b.id==='dljson'){dl(new Blob([JSON.stringify(S,null,1)],{type:'application/json'}),'budget-circle.json');return}
  if(b.id==='undo'){if(hist.length){S=JSON.parse(hist.pop());save();all()}return}
  snap();
  if(d.m){S.mode=d.m;S.ncl=MODES[d.m].n}
@@ -259,7 +290,8 @@ document.addEventListener('click',async ev=>{const b=ev.target.closest('button')
  else if(b.id==='reset'){S=structuredClone(EX);try{localStorage.removeItem(K)}catch(e){};all();return}
  else{hist.pop();return}
  save();all()});
-['v','go','st'].forEach(k=>$(k).value=S[k]||'');
+['v','go','st'].forEach(k=>$(k).value=S[k]||'');$('nm').value=S.name||'';
+$('ldfile').addEventListener('change',async ev=>{const f=ev.target.files[0];if(!f)return;try{const o=JSON.parse(await f.text());if(!Array.isArray(o.w))throw 0;snap();S=o;save();$('nm').value=S.name||'';['v','go','st'].forEach(k=>$(k).value=S[k]||'');all();$('copied').textContent='Loaded '+f.name+'.'}catch(e){$('copied').textContent='That file is not a saved circle.'}ev.target.value=''});
 all();
 }
 </script>
