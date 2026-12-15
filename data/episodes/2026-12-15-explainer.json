@@ -1,0 +1,182 @@
+{
+ "episode_id": "2026-12-15-explainer",
+ "mode": "explainer",
+ "published": "2026-12-15T20:18:02+00:00",
+ "video_url": "https://youtu.be/zyANNGr1Uqg",
+ "title": "What can break DeFi: oracles, smart contract bugs and audits | Crypto from Zero #27",
+ "data_generated_at": "2026-12-15T19:28:53+00:00",
+ "claim": null,
+ "market": {
+  "ada_usd": 0.12213691299005562,
+  "source": "coingecko",
+  "cross_checked": true,
+  "change_24h_pct": 1.3953288834408328
+ },
+ "indigo": {
+  "tvl_usd": 2413322.0,
+  "indy_price_usd": 0.090571
+ },
+ "loan_book": {
+  "positions": 273,
+  "debt_usd": 821924.0496743693,
+  "collateral_ada": 13189135.733564993,
+  "book_ratio": 1.959889510645979,
+  "price_10pct_at_risk_usd": 0.10836766001031342,
+  "price_50pct_at_risk_usd": 0.07872657963905037,
+  "decoded_utxos": 323,
+  "validator_utxos": 327
+ },
+ "coverage": {
+  "iADA": {
+   "decoded_iasset": 2641.5356300000003,
+   "chain_supply_iasset": 2641.53563,
+   "coverage_pct": 100.00000000000003
+  },
+  "iBTC": {
+   "decoded_iasset": 4.8360270000000005,
+   "chain_supply_iasset": 4.836027,
+   "coverage_pct": 100.00000000000003
+  },
+  "iETH": {
+   "decoded_iasset": 35.574759,
+   "chain_supply_iasset": 35.574759,
+   "coverage_pct": 100.0
+  },
+  "iEUR": {
+   "decoded_iasset": 73.516044,
+   "chain_supply_iasset": 73.516044,
+   "coverage_pct": 100.0
+  },
+  "iJPY": {
+   "decoded_iasset": 63221.775154999996,
+   "chain_supply_iasset": 63221.775155,
+   "coverage_pct": 99.99999999999999
+  },
+  "iSOL": {
+   "decoded_iasset": 85.822973,
+   "chain_supply_iasset": 85.822973,
+   "coverage_pct": 100.0
+  },
+  "iUSD": {
+   "decoded_iasset": 663668.7002370001,
+   "chain_supply_iasset": 1216648.41486,
+   "coverage_pct": 100.00000000000003,
+   "stableswap_iasset": 552979.714623
+  },
+  "_worst_pct": 99.99999999999999
+ },
+ "governance": {
+  "epoch": 673,
+  "open_actions": [
+   {
+    "id": 165,
+    "type": "TreasuryWithdrawals",
+    "withdrawal_ada": 600000.0,
+    "expiration_epoch": 675,
+    "drep_yes_pct_of_decisive": 96.60698645784827,
+    "drep_participation_pct": 51.64594171730287
+   },
+   {
+    "id": 164,
+    "type": "TreasuryWithdrawals",
+    "withdrawal_ada": 24995775.0,
+    "expiration_epoch": 675,
+    "drep_yes_pct_of_decisive": 17.849738018695817,
+    "drep_participation_pct": 56.75419429386154
+   },
+   {
+    "id": 167,
+    "type": "TreasuryWithdrawals",
+    "withdrawal_ada": 2317500.0,
+    "expiration_epoch": 677,
+    "drep_yes_pct_of_decisive": 51.35428958774648,
+    "drep_participation_pct": 48.781165565667344
+   },
+   {
+    "id": 166,
+    "type": "TreasuryWithdrawals",
+    "withdrawal_ada": 3120000.0,
+    "expiration_epoch": 677,
+    "drep_yes_pct_of_decisive": 1.4525549996058496,
+    "drep_participation_pct": 46.0455226381359
+   },
+   {
+    "id": 168,
+    "type": "InfoAction",
+    "withdrawal_ada": null,
+    "expiration_epoch": 679,
+    "drep_yes_pct_of_decisive": 28.639321818669522,
+    "drep_participation_pct": 36.55998742323439
+   }
+  ],
+  "decided_counts": {
+   "enacted": 0,
+   "expired": 5,
+   "dropped": 0
+  }
+ },
+ "monetary": {
+  "decay_per_epoch_pct": 0.16103191389780225,
+  "half_life_years": 5.8876688454044,
+  "treasury_accrual_per_epoch_ada": 3621993.709659815
+ },
+ "transcript": [
+  {
+   "heading": "Cold open",
+   "text": "A DeFi app is only as safe as its code and the prices it is fed. Here is how oracles bring outside data onto the chain, and what can go wrong in the code itself."
+  },
+  {
+   "heading": "The chain cannot look outside",
+   "text": "Every node must reach the same result from the same data, so a smart contract cannot call a website to check a price: two nodes could get two different answers. Anything from the outside world has to be written onto the chain first, as data a contract can read."
+  },
+  {
+   "heading": "What an oracle does",
+   "text": "An oracle is a service that publishes outside data on-chain, typically combining several sources and signing the result. Lending markets use it to decide when a loan is under-collateralised, and synthetic assets use it to track what they mirror. On Cardano, Charli3 and Orcfax run oracles, and some protocols such as Indigo run their own."
+  },
+  {
+   "heading": "Why it is a weak point",
+   "text": "An oracle is only as good as its sources and how often it updates. A stale or manipulated price can trigger liquidations that should not happen, or miss ones that should. That is why this channel checks ADA's price against two independent sources before airing it."
+  },
+  {
+   "heading": "A bad price, doing damage",
+   "text": "Here is how a bad price does damage. Say an oracle briefly reports a price for ADA that is a third too low, because one of its sources glitched. A lending market reads it, and for a few minutes many healthy loans look under-collateralised. Liquidators repay them and take the collateral at a discount. By the time the price is corrected, those borrowers have lost collateral over a fall that never happened."
+  },
+  {
+   "heading": "Code is the rule",
+   "text": "Bad data is one way things break. The code itself is the other. In DeFi, the smart contract is the final authority. If its code has a bug, the bug is the rule, and there may be nobody who can reverse the result. Some of the largest losses in crypto history came from flaws in code, not from prices."
+  },
+  {
+   "heading": "How a bug becomes the rule",
+   "text": "Imagine a lending contract that is meant to check a borrower's collateral, but a coding mistake means it checks the wrong input. Someone notices, and borrows everything in the market against collateral worth almost nothing. Every step was allowed by the code as written, so there is nobody to appeal to and no transaction to reverse."
+  },
+  {
+   "heading": "What reduces it",
+   "text": "Audits are reviews of the code by outside security firms; they reduce risk but do not remove it. Some teams go further with formal verification, a mathematical proof that the code does what it claims. Time helps too: a contract that has held large deposits for years has been tested in a way no audit can match."
+  },
+  {
+   "heading": "Beyond the code",
+   "text": "A contract can be flawless and still fail through what it depends on: an oracle feeding it a wrong price, an admin key that can change the rules, or a bridge holding its collateral. Who can change a protocol, and what it trusts, matter as much as whether it was audited."
+  },
+  {
+   "heading": "Who holds the admin key?",
+   "text": "Here is why admin keys matter. A protocol's contracts may be audited and flawless, but if one key can upgrade them, whoever holds that key could change the rules tomorrow, or lose the key to a thief who would. Many protocols spread that power across several signers, or a vote, to make it harder to abuse."
+  },
+  {
+   "heading": "The closest thing to a safety check",
+   "text": "In DeFi, the deposit insurance and fraud teams of ordinary finance do not exist. The questions in this lesson, how old the code is, who reviewed it, who can change it and what it relies on, are the closest thing a user has to a safety check."
+  },
+  {
+   "heading": "ADA",
+   "text": "That is how it works on paper. Here is what the data shows. ADA is at 12.2 cents, up 1.3 percent on the day \u2014 down 21.0 percent over thirty days and down 5.5 percent on the week. Since the last market report, on November 30, it has moved down 14.8 percent."
+  },
+  {
+   "heading": "The short version",
+   "text": "So, in short. Oracles bring outside data such as prices onto the chain, and every lending market depends on them being right. A bug in a smart contract becomes the rule, so audits, time in use, and who can change the code all matter."
+  },
+  {
+   "heading": "",
+   "text": "No new claim today: a lesson explains how something works, and calls are made and scored in the Monday, Wednesday and Friday episodes. That is oracles and smart contract risk, explained. Next time: How does ADA staking work, and what does a stake pool keep? Every lesson of Crypto from Zero is in the playlist linked below, in order, and every Monday, Wednesday and Friday this channel measures Cardano straight from the chain."
+  }
+ ],
+ "_note": "Compact record of the figures used in this episode."
+}
