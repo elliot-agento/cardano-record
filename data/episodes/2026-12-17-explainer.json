@@ -1,0 +1,178 @@
+{
+ "episode_id": "2026-12-17-explainer",
+ "mode": "explainer",
+ "published": "2026-12-17T19:18:41+00:00",
+ "video_url": "https://youtu.be/0ebgUhlrNfw",
+ "title": "Cardano staking explained: rewards, pool fees and saturation | Crypto from Zero #28",
+ "data_generated_at": "2026-12-17T18:30:01+00:00",
+ "claim": null,
+ "market": {
+  "ada_usd": 0.12965438937435209,
+  "source": "coingecko",
+  "cross_checked": true,
+  "change_24h_pct": 8.79265750034295
+ },
+ "indigo": {
+  "tvl_usd": 2546100.0,
+  "indy_price_usd": 0.096028
+ },
+ "loan_book": {
+  "positions": 280,
+  "debt_usd": 843737.743474515,
+  "collateral_ada": 13447021.552410992,
+  "book_ratio": 2.066359341828188,
+  "price_10pct_at_risk_usd": 0.1083724150426829,
+  "price_50pct_at_risk_usd": 0.07883061579260443,
+  "decoded_utxos": 330,
+  "validator_utxos": 334
+ },
+ "coverage": {
+  "iADA": {
+   "decoded_iasset": 2641.5356300000003,
+   "chain_supply_iasset": 2641.53563,
+   "coverage_pct": 100.00000000000003
+  },
+  "iBTC": {
+   "decoded_iasset": 4.856026999999999,
+   "chain_supply_iasset": 4.856027,
+   "coverage_pct": 99.99999999999997
+  },
+  "iETH": {
+   "decoded_iasset": 35.574759,
+   "chain_supply_iasset": 35.574759,
+   "coverage_pct": 100.0
+  },
+  "iEUR": {
+   "decoded_iasset": 73.516044,
+   "chain_supply_iasset": 73.516044,
+   "coverage_pct": 100.0
+  },
+  "iJPY": {
+   "decoded_iasset": 63221.775154999996,
+   "chain_supply_iasset": 63221.775155,
+   "coverage_pct": 99.99999999999999
+  },
+  "iSOL": {
+   "decoded_iasset": 85.822973,
+   "chain_supply_iasset": 85.822973,
+   "coverage_pct": 100.0
+  },
+  "iUSD": {
+   "decoded_iasset": 684891.052403,
+   "chain_supply_iasset": 1236317.887711,
+   "coverage_pct": 100.0,
+   "stableswap_iasset": 551426.835308
+  },
+  "_worst_pct": 99.99999999999997
+ },
+ "governance": {
+  "epoch": 674,
+  "open_actions": [
+   {
+    "id": 165,
+    "type": "TreasuryWithdrawals",
+    "withdrawal_ada": 600000.0,
+    "expiration_epoch": 675,
+    "drep_yes_pct_of_decisive": 96.6696615864497,
+    "drep_participation_pct": 56.50556421431787
+   },
+   {
+    "id": 164,
+    "type": "TreasuryWithdrawals",
+    "withdrawal_ada": 24995775.0,
+    "expiration_epoch": 675,
+    "drep_yes_pct_of_decisive": 15.538343089284268,
+    "drep_participation_pct": 62.53256638407812
+   },
+   {
+    "id": 167,
+    "type": "TreasuryWithdrawals",
+    "withdrawal_ada": 2317500.0,
+    "expiration_epoch": 677,
+    "drep_yes_pct_of_decisive": 51.682782281292184,
+    "drep_participation_pct": 49.49409285287699
+   },
+   {
+    "id": 166,
+    "type": "TreasuryWithdrawals",
+    "withdrawal_ada": 3120000.0,
+    "expiration_epoch": 677,
+    "drep_yes_pct_of_decisive": 1.5291273782929233,
+    "drep_participation_pct": 48.25071673739678
+   },
+   {
+    "id": 168,
+    "type": "InfoAction",
+    "withdrawal_ada": null,
+    "expiration_epoch": 679,
+    "drep_yes_pct_of_decisive": 31.186801679855332,
+    "drep_participation_pct": 41.38162361525407
+   }
+  ],
+  "decided_counts": {
+   "enacted": 0,
+   "expired": 4,
+   "dropped": 0
+  }
+ },
+ "monetary": {
+  "decay_per_epoch_pct": 0.161031661661859,
+  "half_life_years": 5.8876780751361455,
+  "treasury_accrual_per_epoch_ada": 3621993.709659815
+ },
+ "transcript": [
+  {
+   "heading": "Cold open",
+   "text": "Staking ADA earns rewards without locking it up or sending it anywhere. Here is where those rewards come from, what a stake pool keeps, and why a pool can get too big."
+  },
+  {
+   "heading": "Who makes the blocks",
+   "text": "Cardano has no miners. Its blocks are made by stake pools, run by independent operators around the world. The more ADA delegated to a pool, the more blocks it gets to make, and every block earns rewards. When you delegate, you add your ADA's weight to a pool and receive a share of what it earns. Your ADA never leaves your wallet, it is never locked, and you can spend it or switch pools at any time."
+  },
+  {
+   "heading": "Delegating, in practice",
+   "text": "Here is staking in one example. Someone delegates ten thousand ADA to a pool. The ADA stays in their wallet, and they can spend it at any time. Each epoch the pool makes some blocks, takes its fixed fee and margin, and shares the rest by stake. Fifteen to twenty days later the first reward appears, and after that one arrives every five days, counting toward the same stake automatically."
+  },
+  {
+   "heading": "Where rewards come from",
+   "text": "Every epoch, which is five days, the protocol fills a rewards pot. Most of it is new ADA released from the reserve, the supply set aside when Cardano launched. The rest is transaction fees. A fifth of the pot goes to Cardano's treasury first, and the remainder is shared between pools according to their stake and how many of their expected blocks they actually made."
+  },
+  {
+   "heading": "What the pool keeps",
+   "text": "Before your share reaches you, the pool takes its costs: a fixed fee each epoch, and a percentage margin on the rest. Both are public, so pools can be compared. Size matters too. A pool that grows past a set amount of stake is called saturated, and its rewards stop growing, so everyone in it earns less. And the first reward takes a while: about 15 to 20 days after you delegate, then every five days after that."
+  },
+  {
+   "heading": "One epoch's fee maths",
+   "text": "Here is the fee maths for one epoch. A pool earns five hundred ADA in rewards. It takes a fixed fee of one hundred and seventy. Its margin is two percent of the three hundred and thirty left: about seven ADA. The remaining three hundred and twenty-three or so are shared by stake between everyone in the pool, the operator's own pledge included."
+  },
+  {
+   "heading": "Luck and pledge",
+   "text": "A small pool may make no blocks in some epochs and several in others, so its rewards swing more from epoch to epoch, though over time the luck averages out. Pledge is ADA the operator stakes in their own pool; it raises rewards slightly, and shows the operator has something at stake."
+  },
+  {
+   "heading": "No lock-up, no slashing",
+   "text": "Staking is how most ADA holders take part in securing Cardano, and it has none of the lock-ups or slashing found on some other chains: nothing is locked, and a pool cannot lose your ADA. What it does come with is a choice of pool, which is the next lesson."
+  },
+  {
+   "heading": "Stake accounts",
+   "text": "That is how it works on paper. Here is what the chain recorded. The number of stake accounts is 1,291,180 in the epoch 675 snapshot, down 562 an epoch on average since epoch 667."
+  },
+  {
+   "heading": "What staking actually paid",
+   "text": "Now what staking actually paid. In epoch 672, 4.3 million ADA went to delegators against 18.38 billion ADA of delegated stake \u2014 a realized return of 1.73 percent annualised. Pool owners' own ADA is left out of that: the protocol pays it through the operator's reward, not as a delegator. The whole reward pot, operators included, came to 2.06 percent of all stake. Of what delegated stake earned, operators kept 14.6 percent in fees. That average hides a spread by pool size. A delegator in pools holding under one million ADA realised 0.46 percent. In pools of twenty to fifty million ADA, 1.81 percent \u2014 3.9 times as much."
+  },
+  {
+   "heading": "Why the bottom row pays less",
+   "text": "Two things pull the bottom down together: the flat fee every pool takes each epoch, which is a rounding error against fifty million ADA of stake and most of the reward against five hundred thousand ADA, and blocks that never came. Small pools often go a whole epoch without one. At the top, the gap closes through the margin, the percentage cut an operator takes on top of that fee, and saturation, the size past which a pool's rewards stop growing with its stake. Scale matters before anyone reads too much into the bottom row: those 1,752 pools hold 0.8 percent of the ADA staked. And of 2,663 pools holding stake, 947 were paid a leader reward for the epoch. 1,716 were not."
+  },
+  {
+   "heading": "The short version",
+   "text": "So, in short. Delegating adds your ADA's weight to a stake pool without locking it or moving it, and the rewards come from the reserve and from fees. Pools take a fixed fee and a margin, and rewards stop growing past saturation."
+  },
+  {
+   "heading": "",
+   "text": "No new claim today: a lesson explains how something works, and calls are made and scored in the Monday, Wednesday and Friday episodes. That is staking and stake pool fees, explained. Next time: What is a DRep, and how does Cardano governance work? Every lesson of Crypto from Zero is in the playlist linked below, in order, and every Monday, Wednesday and Friday this channel measures Cardano straight from the chain."
+  }
+ ],
+ "_note": "Compact record of the figures used in this episode."
+}
