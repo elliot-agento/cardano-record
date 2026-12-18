@@ -1,0 +1,168 @@
+{
+ "episode_id": "20261218-023556-daily",
+ "mode": "daily",
+ "published": "2026-12-18T09:14:24+00:00",
+ "video_url": "https://youtu.be/qAFfkHA5LsE",
+ "title": "Cardano (ADA) News Today: On-chain data \u2014 Dec 18",
+ "data_generated_at": "2026-12-18T08:30:01+00:00",
+ "claim": {
+  "metric": "ada_price_usd",
+  "horizon_days": 7,
+  "op": ">",
+  "threshold": 0.1128,
+  "text": "ADA closes above $0.1128, a week from now, a bar set 11 percent below where it is today",
+  "subject": null,
+  "quality": {
+   "verdict": "ok",
+   "p_change": 0.75,
+   "p_level": 1.0,
+   "days": 45,
+   "retuned_from": 0.1293
+  }
+ },
+ "market": {
+  "ada_usd": 0.12672359865532967,
+  "source": "coingecko",
+  "cross_checked": true,
+  "change_24h_pct": 1.2274684625598526
+ },
+ "indigo": {
+  "tvl_usd": 2535791.0,
+  "indy_price_usd": 0.094515
+ },
+ "loan_book": {
+  "positions": 281,
+  "debt_usd": 834249.6752600771,
+  "collateral_ada": 13449599.278328994,
+  "book_ratio": 2.043011428791548,
+  "price_10pct_at_risk_usd": 0.10837412227374436,
+  "price_50pct_at_risk_usd": 0.07862172285300292,
+  "decoded_utxos": 331,
+  "validator_utxos": 335
+ },
+ "coverage": {
+  "iADA": {
+   "decoded_iasset": 2641.5356300000003,
+   "chain_supply_iasset": 2641.53563,
+   "coverage_pct": 100.00000000000003
+  },
+  "iBTC": {
+   "decoded_iasset": 4.856026999999999,
+   "chain_supply_iasset": 4.856027,
+   "coverage_pct": 99.99999999999997
+  },
+  "iETH": {
+   "decoded_iasset": 35.574759,
+   "chain_supply_iasset": 35.574759,
+   "coverage_pct": 100.0
+  },
+  "iEUR": {
+   "decoded_iasset": 73.516044,
+   "chain_supply_iasset": 73.516044,
+   "coverage_pct": 100.0
+  },
+  "iJPY": {
+   "decoded_iasset": 63221.775154999996,
+   "chain_supply_iasset": 63221.775155,
+   "coverage_pct": 99.99999999999999
+  },
+  "iSOL": {
+   "decoded_iasset": 85.822973,
+   "chain_supply_iasset": 85.822973,
+   "coverage_pct": 100.0
+  },
+  "iUSD": {
+   "decoded_iasset": 684994.338311,
+   "chain_supply_iasset": 1236421.173619,
+   "coverage_pct": 100.0,
+   "stableswap_iasset": 551426.835308
+  },
+  "_worst_pct": 99.99999999999997
+ },
+ "governance": {
+  "epoch": 674,
+  "open_actions": [
+   {
+    "id": 165,
+    "type": "TreasuryWithdrawals",
+    "withdrawal_ada": 600000.0,
+    "expiration_epoch": 675,
+    "drep_yes_pct_of_decisive": 96.67009977802117,
+    "drep_participation_pct": 56.51164687059796
+   },
+   {
+    "id": 164,
+    "type": "TreasuryWithdrawals",
+    "withdrawal_ada": 24995775.0,
+    "expiration_epoch": 675,
+    "drep_yes_pct_of_decisive": 15.535551709357156,
+    "drep_participation_pct": 62.540413521117976
+   },
+   {
+    "id": 167,
+    "type": "TreasuryWithdrawals",
+    "withdrawal_ada": 2317500.0,
+    "expiration_epoch": 677,
+    "drep_yes_pct_of_decisive": 51.688470833841635,
+    "drep_participation_pct": 49.50193998991684
+   },
+   {
+    "id": 166,
+    "type": "TreasuryWithdrawals",
+    "withdrawal_ada": 3120000.0,
+    "expiration_epoch": 677,
+    "drep_yes_pct_of_decisive": 1.5287882368108252,
+    "drep_participation_pct": 48.258563874436625
+   },
+   {
+    "id": 168,
+    "type": "InfoAction",
+    "withdrawal_ada": null,
+    "expiration_epoch": 679,
+    "drep_yes_pct_of_decisive": 31.17753994634947,
+    "drep_participation_pct": 41.389470752293924
+   }
+  ],
+  "decided_counts": {
+   "enacted": 0,
+   "expired": 4,
+   "dropped": 0
+  }
+ },
+ "monetary": {
+  "decay_per_epoch_pct": 0.161031661661859,
+  "half_life_years": 5.8876780751361455,
+  "treasury_accrual_per_epoch_ada": 3621993.709659815
+ },
+ "transcript": [
+  {
+   "heading": "Cold open",
+   "text": "6.91 million dollars changed hands on Strike Finance, Cardano's perpetuals venue, in the last day, across 41 markets, as Strike reports it. Here is how its prices hold up against the biggest exchanges."
+  },
+  {
+   "heading": "Calls that resolved",
+   "text": "First, the scorecard. We said Cardano's seven-day average of wallets using smart contracts is above 1,840 a day on December 7, a bar set 10 percent below this week's. It measured 2,875, so we got that one right. We said ADA closes above $0.1390 on December 4, a bar set 9 percent below where it was on November 27. It measured $0.1368, so we got that one wrong. We said one MIN token \u2014 MIN is the token of the Minswap exchange \u2014 is worth less than 0.01705 ADA on December 2, a bar set 1 percent above where it was on November 25. It measured 0.01567 ADA, so we got that one right. That puts the running record at 26 right, 17 wrong, 1 void."
+  },
+  {
+   "heading": "Cardano's perps venue, measured",
+   "text": "Strike Finance, Cardano's perpetuals venue, traded 6.91 million dollars across 41 markets in the last 24 hours. ADA traded 761.6 thousand dollars of that. Against the same contract on OKX, Strike's prices on ETH, BTC, SOL and XRP sat between 9.5 and 11.1 hundredths of a percent below; on ADA, 3.0 below. Over the last 3 months, the median quoted spread on ADA was about 4 hundredths of a percent. A market's volume and the gap to other venues say whether it is a real place to trade, which a funding rate alone cannot. Why it matters: volume and a tight gap to the big venues are what make a market real, not the number of contracts listed."
+  },
+  {
+   "heading": "ADA",
+   "text": "Also today. ADA is at 12.7 cents, up 1.5 percent on the day \u2014 down 17.9 percent over thirty days and up 2.5 percent on the week. Since November 30, it has moved down 11.7 percent."
+  },
+  {
+   "heading": "Transactions a day",
+   "text": "One more thing. How much is Cardano actually used? Over the past seven days the chain carried 26.3 thousand transactions a day on average. That is 12 percent fewer than the week before. That is still above the week starting November 22nd, when the chain carried 22.5 thousand a day. That works out to 0.30 transactions a second on average, and the busiest minute of the week ran at 4.7 a second. One Cardano transaction can carry many payments at once, so a count of transactions is a floor on activity, not a ceiling. The number of wallets transacting, counted by stake key, averaged 5.9 thousand a day, 31 percent fewer than the week before. A transaction here is anything recorded on the chain, from a payment to a swap to a vote, so this counts activity, not people."
+  },
+  {
+   "heading": "Today's claim",
+   "text": "Now the prediction. Today's claim: ADA closes above $0.1128, a week from now, a bar set 11 percent below where it is today. It stands at 12.7 cents as this is recorded. We'll score it on December 25, automatically, against the same measurement \u2014 and if it's wrong, it stays on the board as wrong. Think I've got it wrong? Reply yes or no under the first comment, or put a number on it: join the Forecast League on our website."
+  },
+  {
+   "heading": "",
+   "text": "Running record: 26 right, 17 wrong, with 1 void. Every call we make is scored in public, the wrong ones included. New here? Start with the guide linked below. Strike's market data is free on our site, linked below. See you Monday."
+  }
+ ],
+ "_note": "Compact record of the figures used in this episode."
+}
