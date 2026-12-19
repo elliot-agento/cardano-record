@@ -1,0 +1,178 @@
+{
+ "episode_id": "2026-12-19-explainer",
+ "mode": "explainer",
+ "published": "2026-12-19T14:33:16+00:00",
+ "video_url": "https://youtu.be/nSJ8neDckjs",
+ "title": "What is a DRep? Cardano governance explained | Crypto from Zero #29",
+ "data_generated_at": "2026-12-19T13:40:01+00:00",
+ "claim": null,
+ "market": {
+  "ada_usd": 0.13378704443003664,
+  "source": "coingecko",
+  "cross_checked": true,
+  "change_24h_pct": 6.588494152731915
+ },
+ "indigo": {
+  "tvl_usd": 2717947.0,
+  "indy_price_usd": 0.101312
+ },
+ "loan_book": {
+  "positions": 281,
+  "debt_usd": 856909.2112634367,
+  "collateral_ada": 13481511.596497994,
+  "book_ratio": 2.104833939508489,
+  "price_10pct_at_risk_usd": 0.10836884791638832,
+  "price_50pct_at_risk_usd": 0.08176960376485555,
+  "decoded_utxos": 331,
+  "validator_utxos": 335
+ },
+ "coverage": {
+  "iADA": {
+   "decoded_iasset": 2641.5356300000003,
+   "chain_supply_iasset": 2641.53563,
+   "coverage_pct": 100.00000000000003
+  },
+  "iBTC": {
+   "decoded_iasset": 4.873589999999999,
+   "chain_supply_iasset": 4.87359,
+   "coverage_pct": 99.99999999999997
+  },
+  "iETH": {
+   "decoded_iasset": 35.574759,
+   "chain_supply_iasset": 35.574759,
+   "coverage_pct": 100.0
+  },
+  "iEUR": {
+   "decoded_iasset": 73.516044,
+   "chain_supply_iasset": 73.516044,
+   "coverage_pct": 100.0
+  },
+  "iJPY": {
+   "decoded_iasset": 63221.775154999996,
+   "chain_supply_iasset": 63221.775155,
+   "coverage_pct": 99.99999999999999
+  },
+  "iSOL": {
+   "decoded_iasset": 85.822973,
+   "chain_supply_iasset": 85.822973,
+   "coverage_pct": 100.0
+  },
+  "iUSD": {
+   "decoded_iasset": 710245.0352730001,
+   "chain_supply_iasset": 1261729.870581,
+   "coverage_pct": 100.0,
+   "stableswap_iasset": 551484.835308
+  },
+  "_worst_pct": 99.99999999999997
+ },
+ "governance": {
+  "epoch": 674,
+  "open_actions": [
+   {
+    "id": 165,
+    "type": "TreasuryWithdrawals",
+    "withdrawal_ada": 600000.0,
+    "expiration_epoch": 675,
+    "drep_yes_pct_of_decisive": 96.98210873960804,
+    "drep_participation_pct": 61.291131878730184
+   },
+   {
+    "id": 164,
+    "type": "TreasuryWithdrawals",
+    "withdrawal_ada": 24995775.0,
+    "expiration_epoch": 675,
+    "drep_yes_pct_of_decisive": 15.518996335548152,
+    "drep_participation_pct": 69.77508045646336
+   },
+   {
+    "id": 167,
+    "type": "TreasuryWithdrawals",
+    "withdrawal_ada": 2317500.0,
+    "expiration_epoch": 677,
+    "drep_yes_pct_of_decisive": 51.665654942501426,
+    "drep_participation_pct": 49.53297111451992
+   },
+   {
+    "id": 166,
+    "type": "TreasuryWithdrawals",
+    "withdrawal_ada": 3120000.0,
+    "expiration_epoch": 677,
+    "drep_yes_pct_of_decisive": 1.4143738921317186,
+    "drep_participation_pct": 51.12072370240502
+   },
+   {
+    "id": 168,
+    "type": "InfoAction",
+    "withdrawal_ada": null,
+    "expiration_epoch": 679,
+    "drep_yes_pct_of_decisive": 31.14762108153804,
+    "drep_participation_pct": 41.41485182795095
+   }
+  ],
+  "decided_counts": {
+   "enacted": 0,
+   "expired": 4,
+   "dropped": 0
+  }
+ },
+ "monetary": {
+  "decay_per_epoch_pct": 0.161031661661859,
+  "half_life_years": 5.8876780751361455,
+  "treasury_accrual_per_epoch_ada": 3621993.709659815
+ },
+ "transcript": [
+  {
+   "heading": "Cold open",
+   "text": "Cardano is changed by votes on its own blockchain, and most of that voting is done by DReps. Here is what a DRep is, who else votes, and what is on the ballot right now."
+  },
+  {
+   "heading": "Three groups vote",
+   "text": "Changes to Cardano now go through votes recorded on the chain, and three groups take part. DReps, short for delegated representatives, vote with the ADA that holders delegate to them. Stake pool operators vote on some kinds of proposal. And a constitutional committee checks that each proposal fits Cardano's constitution. Most proposals need more than one of these groups to agree."
+  },
+  {
+   "heading": "How you take part",
+   "text": "Every ADA holder has a say. You can register as a DRep yourself, or delegate your voting power to one, and change your mind at any time. There are also two built-in choices: always abstain, or no confidence. Your ADA stays in your wallet the whole time, just as it does with staking. One practical detail: since early 2025, a wallet has to make one of these choices before it can withdraw its staking rewards."
+  },
+  {
+   "heading": "Delegating a vote",
+   "text": "Here is delegating a vote in practice. A holder reads what a few DReps have published about how they vote, picks one, and signs a delegation certificate from their wallet. The ADA does not move. From then on, its weight counts with that DRep's votes. If the DRep votes in a way the holder disagrees with, they can switch the same way, at any time."
+  },
+  {
+   "heading": "What gets voted on",
+   "text": "Proposals are called governance actions. They range from changing a protocol setting, like fees, to paying money out of the treasury, to upgrading the protocol or rewriting the constitution itself. Anyone can submit one, with a deposit that is returned afterwards, and each action stays open for a limited number of epochs. If it does not collect enough yes votes in time, it expires."
+  },
+  {
+   "heading": "A say without giving anything up",
+   "text": "Governance decides Cardano's fees, its upgrades, and how the treasury is spent. Delegating a vote, or choosing to abstain, is how an ordinary holder takes part in those decisions, without giving up control of any ADA."
+  },
+  {
+   "heading": "Open votes (1/5)",
+   "text": "That is how it works on paper. Here is what the chain recorded. 5 governance actions are open for voting right now. The 600 thousand ADA withdrawal, which its proposers call \u201cMesh SDK Maintenance 2026: the first year of yearly funding\u201d, closing in 1 epoch. DReps: 110 in favour, 10 against, 10 abstaining \u2014 weighted by stake, yes holds 97.0 percent of the DRep power that cast a yes or no vote. 61.3 percent of all registered DRep voting power has voted on it. The Constitutional Committee: 1 yes, 2 no. Counted the way Cardano's rules count it, with DRep power that has not voted counting as no, yes holds 64.3 percent of the DRep vote. It needs 67 percent. To get there, about 9 percent of the 1.29 billion ADA of DRep power that has not voted would have to vote yes. The Constitutional Committee has 1 yes of 7 seats; it needs 5. So on today's votes it would not pass if counted now. Votes can change until it closes."
+  },
+  {
+   "heading": "Open votes (2/5)",
+   "text": "Next, the 25 million ADA withdrawal, which its proposers call \u201cCardano Global Events 2027: Treasury Withdrawal of 24,995,775 ada\u201d, closing in 1 epoch. DReps: 34 in favour, 94 against, 21 abstaining \u2014 weighted by stake, yes holds 16 percent of the DRep power that cast a yes or no vote. 69.8 percent of all registered DRep voting power has voted on it. The Constitutional Committee: 2 yes, 1 no. Counted the way Cardano's rules count it, with DRep power that has not voted counting as no, yes holds 11.1 percent of the DRep vote. It needs 67 percent. Even if every DRep yet to vote said yes, it would reach only 36.0 percent, so it can no longer pass on the votes cast so far, unless some of them change. The Constitutional Committee has 2 yes of 7 seats; it needs 5. So on today's votes it would not pass if counted now. Votes can change until it closes."
+  },
+  {
+   "heading": "Open votes (3/5)",
+   "text": "Next, the 2.3 million ADA withdrawal, which its proposers call \u201cWithdraw \u20b32,317,500 for Mithril Protocol continuous development and maintenance\u201d, closing in 3 epochs. DReps: 48 in favour, 37 against, 8 abstaining \u2014 weighted by stake, yes holds 52 percent of the DRep power that cast a yes or no vote. 49.5 percent of all registered DRep voting power has voted on it. The Constitutional Committee: 3 yes, 0 no. Counted the way Cardano's rules count it, with DRep power that has not voted counting as no, yes holds 25.1 percent of the DRep vote. It needs 67 percent. To get there, about 87 percent of the 1.93 billion ADA of DRep power that has not voted would have to vote yes. The Constitutional Committee has 3 yes of 7 seats; it needs 5. So on today's votes it would not pass if counted now. Votes can change until it closes."
+  },
+  {
+   "heading": "Open votes (4/5)",
+   "text": "Next, the 3.1 million ADA withdrawal, which its proposers call \u201cWithdraw 3,120,000 ada for Republic Integration: Wallet, & Token Management\u201d, closing in 3 epochs. DReps: 3 in favour, 86 against, 7 abstaining \u2014 weighted by stake, yes holds 1.4 percent of the DRep power that cast a yes or no vote. 51.1 percent of all registered DRep voting power has voted on it. The Constitutional Committee: 3 yes, 0 no. Counted the way Cardano's rules count it, with DRep power that has not voted counting as no, yes holds 0.7 percent of the DRep vote. It needs 67 percent. Even if every DRep yet to vote said yes, it would reach only 46.3 percent, so it can no longer pass on the votes cast so far, unless some of them change. The Constitutional Committee has 3 yes of 7 seats; it needs 5. So on today's votes it would not pass if counted now. Votes can change until it closes."
+  },
+  {
+   "heading": "Open votes (5/5)",
+   "text": "Next, the info action, which its proposers call \u201c2027 Net Change Limit (NCL) and Domain Spending Allocations\u201d, closing in 5 epochs. DReps: 7 in favour, 50 against, 7 abstaining \u2014 weighted by stake, yes holds 31 percent of the DRep power that cast a yes or no vote. 41.4 percent of all registered DRep voting power has voted on it. Stake pools: 4 in favour, 0 against \u2014 weighted by pool stake, yes holds 100 percent of the stake that cast a yes or no vote. The Constitutional Committee: 2 yes, 0 no. An info action is a recorded poll; it changes nothing on chain, so there is no pass mark to count against. Each document was fetched and its bytes checked against the hash the ledger recorded when the action was submitted, so what you are hearing is what was actually anchored on chain."
+  },
+  {
+   "heading": "The short version",
+   "text": "So, in short. DReps vote on governance for the ADA delegated to them, alongside stake pools and the constitutional committee."
+  },
+  {
+   "heading": "",
+   "text": "No new claim today: a lesson explains how something works, and calls are made and scored in the Monday, Wednesday and Friday episodes. That is Cardano governance, explained. Next time: How does Cardano decide what changes, and who has to agree? Every lesson of Crypto from Zero is in the playlist linked below, in order, and every Monday, Wednesday and Friday this channel measures Cardano straight from the chain."
+  }
+ ],
+ "_note": "Compact record of the figures used in this episode."
+}
