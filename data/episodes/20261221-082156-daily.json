@@ -1,0 +1,150 @@
+{
+ "episode_id": "20261221-082156-daily",
+ "mode": "daily",
+ "published": "2026-12-21T15:01:05+00:00",
+ "video_url": "https://youtu.be/DIvCCv5DfwQ",
+ "title": "Cardano (ADA) News Today: 6 of 19 bridged assets we track moved in 7 days",
+ "data_generated_at": "2026-12-21T14:16:15+00:00",
+ "claim": {
+  "metric": "median_fee_ada",
+  "horizon_days": 7,
+  "op": "<",
+  "threshold": 0.2197,
+  "text": "the median Cardano transaction fee across the 400 blocks before the reading, about two hours, is under 0.2197 ADA, a week from now",
+  "subject": null,
+  "quality": {
+   "verdict": "ok",
+   "p_change": 0.71,
+   "p_level": 0.87,
+   "days": 45,
+   "borrowed": true
+  },
+  "borrowed": true,
+  "week_ago": 0.1692
+ },
+ "market": {
+  "ada_usd": 0.12620095892133826,
+  "source": "coingecko",
+  "cross_checked": true,
+  "change_24h_pct": -4.57921344696765
+ },
+ "indigo": {
+  "tvl_usd": 2627672.0,
+  "indy_price_usd": 0.095274
+ },
+ "loan_book": {
+  "positions": 282,
+  "debt_usd": 856727.95126519,
+  "collateral_ada": 13754062.298242994,
+  "book_ratio": 2.0260525509162504,
+  "price_10pct_at_risk_usd": 0.10837592278324647,
+  "price_50pct_at_risk_usd": 0.08040717320226162,
+  "decoded_utxos": 332,
+  "validator_utxos": 336
+ },
+ "coverage": {
+  "iADA": {
+   "decoded_iasset": 2641.5356300000003,
+   "chain_supply_iasset": 2641.53563,
+   "coverage_pct": 100.00000000000003
+  },
+  "iBTC": {
+   "decoded_iasset": 4.83359,
+   "chain_supply_iasset": 4.83359,
+   "coverage_pct": 100.0
+  },
+  "iETH": {
+   "decoded_iasset": 35.574759,
+   "chain_supply_iasset": 35.574759,
+   "coverage_pct": 100.0
+  },
+  "iEUR": {
+   "decoded_iasset": 73.516044,
+   "chain_supply_iasset": 73.516044,
+   "coverage_pct": 100.0
+  },
+  "iJPY": {
+   "decoded_iasset": 63221.775154999996,
+   "chain_supply_iasset": 63221.775155,
+   "coverage_pct": 99.99999999999999
+  },
+  "iSOL": {
+   "decoded_iasset": 85.822973,
+   "chain_supply_iasset": 85.822973,
+   "coverage_pct": 100.0
+  },
+  "iUSD": {
+   "decoded_iasset": 725006.0697080003,
+   "chain_supply_iasset": 1273931.821555,
+   "coverage_pct": 100.00000000000003,
+   "stableswap_iasset": 548925.7518470001
+  },
+  "_worst_pct": 99.99999999999999
+ },
+ "governance": {
+  "epoch": 675,
+  "open_actions": [
+   {
+    "id": 167,
+    "type": "TreasuryWithdrawals",
+    "withdrawal_ada": 2317500.0,
+    "expiration_epoch": 677,
+    "drep_yes_pct_of_decisive": 49.5566209214334,
+    "drep_participation_pct": 52.16431380718672
+   },
+   {
+    "id": 166,
+    "type": "TreasuryWithdrawals",
+    "withdrawal_ada": 3120000.0,
+    "expiration_epoch": 677,
+    "drep_yes_pct_of_decisive": 1.5237442225844773,
+    "drep_participation_pct": 53.86927324023591
+   },
+   {
+    "id": 168,
+    "type": "InfoAction",
+    "withdrawal_ada": null,
+    "expiration_epoch": 679,
+    "drep_yes_pct_of_decisive": 31.408609038335513,
+    "drep_participation_pct": 44.93279780451163
+   }
+  ],
+  "decided_counts": {
+   "enacted": 0,
+   "expired": 6,
+   "dropped": 0
+  }
+ },
+ "monetary": {
+  "decay_per_epoch_pct": 0.16090245406270576,
+  "half_life_years": 5.892409799623572,
+  "treasury_accrual_per_epoch_ada": 3612572.0851860046
+ },
+ "transcript": [
+  {
+   "heading": "Cold open",
+   "text": "Bridged tokens stand for coins held on another blockchain: one is minted here when a coin crosses over, and burned when it goes back. 6 of the 19 assets from the 3 mint-and-burn bridges we track saw a mint or burn in the last 7 days, and USDT changed the most for its size."
+  },
+  {
+   "heading": "What crossed the bridge",
+   "text": "Assets that came from another chain are the one part of Cardano where you can see value actually crossing a boundary, because a bridged token only exists here while something is held somewhere else. Over 7 days, 6 of the 19 assets from the 3 mint-and-burn bridges we track saw any mint or burn. The other 13 had none at all. Rosen's rsERG is left out of those counts: it was last minted in 2023, and the bridge pays out of a reserve made up front, so mints and burns cannot show how much crosses. The largest move was USDT, whose outstanding amount on Cardano grew 349.19 percent from where it stood 7 days ago, across 18 mints and 20 burns. 2 grew and 4 shrank, so this was not a week with one direction to it. Two things this deliberately does not do. It does not put these in dollars, because the decimal places on a bridged token are not something we have verified \u2014 and it does not tell you the collateral is really locked on the other side, because that is not visible from Cardano. What the ledger settles is how much is represented here, and that is what you just heard. Why it matters: a bridged token only exists here while something is held on the other chain, so its supply is a direct reading of value crossing over."
+  },
+  {
+   "heading": "ADA",
+   "text": "Also today. ADA is at 12.6 cents, down 6.1 percent on the day \u2014 down 12.7 percent over thirty days and up 1.8 percent on the week."
+  },
+  {
+   "heading": "Wallets holding",
+   "text": "One more thing. Are new wallets picking up Cardano's larger tokens? Counted from this channel's own copy of the chain over the last thirty days. NIGHT gained the most: 4.1 thousand more wallets hold it than thirty days ago, 6.0 percent more, for 73 thousand in all. 6 of the 8 moved by less than half a percent either way. A holder here is a wallet, not a person. One person can hold several, and pools and other contracts are not counted."
+  },
+  {
+   "heading": "Today's claim",
+   "text": "Now the prediction. Today's claim: the median Cardano transaction fee across the 400 blocks before the reading, about two hours, is under 0.2197 ADA, a week from now. It stands at 0.2034 as this is recorded, against 0.1692 a week ago. We'll score it on December 28, automatically, against the same measurement \u2014 and if it's wrong, it stays on the board as wrong. Think I've got it wrong? Reply yes or no under the first comment, or put a number on it: join the Forecast League on our website."
+  },
+  {
+   "heading": "",
+   "text": "Running record: 26 right, 17 wrong, with 1 void. Every call we make is scored in public, the wrong ones included. New here? Start with the guide linked below. See you Wednesday."
+  }
+ ],
+ "_note": "Compact record of the figures used in this episode."
+}
