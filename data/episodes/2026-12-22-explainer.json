@@ -1,0 +1,174 @@
+{
+ "episode_id": "2026-12-22-explainer",
+ "mode": "explainer",
+ "published": "2026-12-23T00:07:50+00:00",
+ "video_url": "https://youtu.be/gUrYdGOnilk",
+ "title": "How Cardano governance works: the constitution and a proposal's journey | Crypto from Zero #30",
+ "data_generated_at": "2026-12-22T23:16:26+00:00",
+ "claim": null,
+ "market": {
+  "ada_usd": 0.13125913347377227,
+  "source": "coingecko",
+  "cross_checked": true,
+  "change_24h_pct": 4.197462642742832
+ },
+ "indigo": {
+  "tvl_usd": 2554664.0,
+  "indy_price_usd": 0.101059
+ },
+ "loan_book": {
+  "positions": 281,
+  "debt_usd": 881894.3460566987,
+  "collateral_ada": 13827764.614857992,
+  "book_ratio": 2.058092796876667,
+  "price_10pct_at_risk_usd": 0.10747995201134566,
+  "price_50pct_at_risk_usd": 0.08204600149457654,
+  "decoded_utxos": 331,
+  "validator_utxos": 335
+ },
+ "coverage": {
+  "iADA": {
+   "decoded_iasset": 2641.5356300000003,
+   "chain_supply_iasset": 2641.53563,
+   "coverage_pct": 100.00000000000003
+  },
+  "iBTC": {
+   "decoded_iasset": 4.83359,
+   "chain_supply_iasset": 4.83359,
+   "coverage_pct": 100.0
+  },
+  "iETH": {
+   "decoded_iasset": 35.574759,
+   "chain_supply_iasset": 35.574759,
+   "coverage_pct": 100.0
+  },
+  "iEUR": {
+   "decoded_iasset": 73.516044,
+   "chain_supply_iasset": 73.516044,
+   "coverage_pct": 100.0
+  },
+  "iJPY": {
+   "decoded_iasset": 63221.775154999996,
+   "chain_supply_iasset": 63221.775155,
+   "coverage_pct": 99.99999999999999
+  },
+  "iSOL": {
+   "decoded_iasset": 85.822973,
+   "chain_supply_iasset": 85.822973,
+   "coverage_pct": 100.0
+  },
+  "iUSD": {
+   "decoded_iasset": 732898.270678,
+   "chain_supply_iasset": 1272488.286346,
+   "coverage_pct": 100.0,
+   "stableswap_iasset": 539590.015668
+  },
+  "_worst_pct": 99.99999999999999
+ },
+ "governance": {
+  "epoch": 675,
+  "open_actions": [
+   {
+    "id": 167,
+    "type": "TreasuryWithdrawals",
+    "withdrawal_ada": 2317500.0,
+    "expiration_epoch": 677,
+    "drep_yes_pct_of_decisive": 44.6836201078781,
+    "drep_participation_pct": 56.599225431756835
+   },
+   {
+    "id": 166,
+    "type": "TreasuryWithdrawals",
+    "withdrawal_ada": 3120000.0,
+    "expiration_epoch": 677,
+    "drep_yes_pct_of_decisive": 1.2922590523245352,
+    "drep_participation_pct": 61.05817503888103
+   },
+   {
+    "id": 168,
+    "type": "InfoAction",
+    "withdrawal_ada": null,
+    "expiration_epoch": 679,
+    "drep_yes_pct_of_decisive": 31.9463793309065,
+    "drep_participation_pct": 45.1625344624185
+   },
+   {
+    "id": 169,
+    "type": "NewConstitution",
+    "withdrawal_ada": null,
+    "expiration_epoch": 682,
+    "drep_yes_pct_of_decisive": 100.0,
+    "drep_participation_pct": 13.901146130621648
+   }
+  ],
+  "decided_counts": {
+   "enacted": 0,
+   "expired": 6,
+   "dropped": 0
+  }
+ },
+ "monetary": {
+  "decay_per_epoch_pct": 0.16090245406270576,
+  "half_life_years": 5.892409799623572,
+  "treasury_accrual_per_epoch_ada": 3612572.0851860046
+ },
+ "transcript": [
+  {
+   "heading": "Cold open",
+   "text": "Cardano has a written constitution and a committee that checks proposals against it. Here is what the rulebook does, and how a governance action travels from proposal to enactment."
+  },
+  {
+   "heading": "The rulebook",
+   "text": "Cardano has a written constitution, adopted by an on-chain vote in early 2025. It sets out principles governance must follow and limits on what can be approved, such as bounds on protocol parameters and rules for spending the treasury. A protocol parameter is one of Cardano's adjustable settings, changed by governance vote. Its text is anchored on the chain, so anyone can check which version is in force."
+  },
+  {
+   "heading": "The committee",
+   "text": "The constitutional committee is a small group whose members serve fixed terms and can be replaced by a governance vote. They vote on whether an action is constitutional, not on whether it is a good idea; that is for DReps and stake pools. Almost every kind of action needs the committee's approval alongside the other voters."
+  },
+  {
+   "heading": "Two different questions",
+   "text": "Here is the difference between the committee and the other voters. Imagine a proposal to pay a team from the treasury. DReps weigh whether it is worth the money. The committee asks something narrower: does it follow the constitution's rules for treasury spending? A proposal can be a poor idea and still constitutional, or popular and still unconstitutional."
+  },
+  {
+   "heading": "Guardrails in code",
+   "text": "Some limits are enforced automatically. A guardrails script checks every parameter change and treasury withdrawal against the constitution's numeric bounds, and a proposal that breaks them is rejected before anyone votes."
+  },
+  {
+   "heading": "A guardrail at work",
+   "text": "Here is a guardrail at work. The constitution sets an allowed range for a parameter, such as the per-byte fee. A proposal to set it outside that range is rejected by the guardrails script when it is submitted, before a single vote is cast, so no amount of support can push it through."
+  },
+  {
+   "heading": "Seven kinds of action",
+   "text": "That is the rulebook. Here is how a change actually gets made. Every change goes through a governance action, and there are seven kinds: parameter changes, treasury withdrawals, hard forks, a new constitution, changes to the constitutional committee, a motion of no confidence, and info actions, which change nothing and simply record a vote."
+  },
+  {
+   "heading": "The journey",
+   "text": "Anyone can submit an action with a refundable deposit of 100,000 ADA. Voting stays open for up to six epochs, about a month. At each epoch boundary the votes are counted; once an action meets its thresholds it is ratified, then enacted at the next boundary. If it never does, it expires, and the deposit is returned."
+  },
+  {
+   "heading": "One action's journey",
+   "text": "Here is one action's journey. A team submits a treasury withdrawal with its 100,000 ADA deposit. DReps and the committee vote over the next few epochs. At one boundary, the yes votes cross the threshold and it is ratified. At the next boundary it is enacted: the ADA is paid out, and the deposit goes back to the team."
+  },
+  {
+   "heading": "Who must agree",
+   "text": "Different actions need different voters. A treasury withdrawal needs DReps and the constitutional committee. A hard fork also needs stake pools. Each group has its own threshold, measured by voting power, and abstentions are left out of the count."
+  },
+  {
+   "heading": "Every step in public",
+   "text": "Every change to Cardano now follows this path in public, with every vote recorded on the chain. Knowing the steps makes it possible to follow a proposal as it happens, and to see exactly who voted for what."
+  },
+  {
+   "heading": "What passed",
+   "text": "That is how it works on paper. Here is what the chain recorded. Over the last ninety days 6 actions reached an outcome: 0 enacted, 6 expired without passing. Each row gives DRep votes for, against and abstaining, by count and by voting power, and the yes share of the power that voted yes or no, with abstains left out of it. A high yes share can still expire: to pass, the yes vote has to reach a set share of all active DRep voting power, abstentions aside, so a DRep that does not vote counts against it, and where stake pools or the committee also vote, each has its own threshold to clear. The last column gives the stake pools' yes share by stake, then the committee's votes for and against, where either body voted. One of the expired was an info action, which records a vote but can never be enacted."
+  },
+  {
+   "heading": "The short version",
+   "text": "So, in short. The constitution sets Cardano's rules, the committee checks actions against it, and a guardrails script enforces the numeric limits. Anyone can propose an action with a deposit, and a passing action is enacted at the next epoch boundary."
+  },
+  {
+   "heading": "",
+   "text": "No new claim today: a lesson explains how something works, and calls are made and scored in the Monday, Wednesday and Friday episodes. That is Cardano's constitution and governance actions, explained. Next time: What are protocol parameters, and who changes them? Every lesson of Crypto from Zero is in the playlist linked below, in order, and every Monday, Wednesday and Friday this channel measures Cardano straight from the chain."
+  }
+ ],
+ "_note": "Compact record of the figures used in this episode."
+}
