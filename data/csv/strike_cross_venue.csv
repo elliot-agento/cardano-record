@@ -1,6 +1,6 @@
 market,gap_vs_okx_bps,gap_vs_hyperliquid_bps,strike_funding_ann_pct,okx_funding_ann_pct
-ETH-USD,-13.41,-10.61,10.95,8.0
-BTC-USD,-12.94,-13.52,10.95,10.95
-SOL-USD,-9.46,-11.57,10.95,10.95
-XRP-USD,-8.85,-11.03,10.95,10.95
-ADA-USD,-2.21,-7.07,10.95,10.95
+SOL-USD,-13.66,-12.14,-0.89,9.07
+ETH-USD,-13.45,-10.96,5.35,6.29
+BTC-USD,-12.32,-12.32,9.61,10.95
+XRP-USD,-12.6,-10.65,10.95,10.95
+ADA-USD,6.97,-6.46,10.95,10.95
