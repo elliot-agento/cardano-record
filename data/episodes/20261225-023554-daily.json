@@ -1,0 +1,171 @@
+{
+ "episode_id": "20261225-023554-daily",
+ "mode": "daily",
+ "published": "2026-12-25T09:12:35+00:00",
+ "video_url": "https://youtu.be/V-toQ4e2MOo",
+ "title": "Cardano (ADA) News Today: 7,652 agents in Midnight City",
+ "data_generated_at": "2026-12-25T08:30:02+00:00",
+ "claim": {
+  "metric": "cnt_price_ada_snek",
+  "horizon_days": 7,
+  "op": ">",
+  "threshold": 0.002529,
+  "text": "one SNEK token \u2014 SNEK is a Cardano meme coin \u2014 is worth more than 0.002529 ADA, a week from now, a bar set 2.5 percent below where it is today",
+  "subject": null,
+  "quality": {
+   "verdict": "ok",
+   "p_change": 0.71,
+   "p_level": 0.92,
+   "days": 45,
+   "retuned_from": 0.002672,
+   "borrowed": true
+  },
+  "borrowed": true,
+  "week_ago": 0.0024557280292552435
+ },
+ "market": {
+  "ada_usd": 0.13252818724224621,
+  "source": "coingecko",
+  "cross_checked": true,
+  "change_24h_pct": 1.3118478593718028
+ },
+ "indigo": {
+  "tvl_usd": 2661833.0,
+  "indy_price_usd": 0.097928
+ },
+ "loan_book": {
+  "positions": 282,
+  "debt_usd": 875282.5971614775,
+  "collateral_ada": 13533572.561754992,
+  "book_ratio": 2.0491437215104376,
+  "price_10pct_at_risk_usd": 0.10860542836123523,
+  "price_50pct_at_risk_usd": 0.08400034151365213,
+  "decoded_utxos": 334,
+  "validator_utxos": 338
+ },
+ "coverage": {
+  "iADA": {
+   "decoded_iasset": 2641.5356300000003,
+   "chain_supply_iasset": 2641.53563,
+   "coverage_pct": 100.00000000000003
+  },
+  "iBTC": {
+   "decoded_iasset": 4.833641,
+   "chain_supply_iasset": 4.833641,
+   "coverage_pct": 100.0
+  },
+  "iETH": {
+   "decoded_iasset": 35.574759,
+   "chain_supply_iasset": 35.574759,
+   "coverage_pct": 100.0
+  },
+  "iEUR": {
+   "decoded_iasset": 73.516044,
+   "chain_supply_iasset": 73.516044,
+   "coverage_pct": 100.0
+  },
+  "iJPY": {
+   "decoded_iasset": 63221.775154999996,
+   "chain_supply_iasset": 63221.775155,
+   "coverage_pct": 99.99999999999999
+  },
+  "iSOL": {
+   "decoded_iasset": 85.822973,
+   "chain_supply_iasset": 85.822973,
+   "coverage_pct": 100.0
+  },
+  "iUSD": {
+   "decoded_iasset": 723569.2210940002,
+   "chain_supply_iasset": 1256420.84731,
+   "coverage_pct": 100.0,
+   "stableswap_iasset": 532851.626216
+  },
+  "_worst_pct": 99.99999999999999
+ },
+ "governance": {
+  "epoch": 675,
+  "open_actions": [
+   {
+    "id": 167,
+    "type": "TreasuryWithdrawals",
+    "withdrawal_ada": 2317500.0,
+    "expiration_epoch": 677,
+    "drep_yes_pct_of_decisive": 44.22104963383347,
+    "drep_participation_pct": 57.110667795730606
+   },
+   {
+    "id": 166,
+    "type": "TreasuryWithdrawals",
+    "withdrawal_ada": 3120000.0,
+    "expiration_epoch": 677,
+    "drep_yes_pct_of_decisive": 1.2784416576393902,
+    "drep_participation_pct": 63.68898711342636
+   },
+   {
+    "id": 168,
+    "type": "InfoAction",
+    "withdrawal_ada": null,
+    "expiration_epoch": 679,
+    "drep_yes_pct_of_decisive": 29.310964745454914,
+    "drep_participation_pct": 47.99797764882487
+   },
+   {
+    "id": 170,
+    "type": "TreasuryWithdrawals",
+    "withdrawal_ada": 1917224.0,
+    "expiration_epoch": 682,
+    "drep_yes_pct_of_decisive": 99.78243605764584,
+    "drep_participation_pct": 2.7521688108456877
+   },
+   {
+    "id": 169,
+    "type": "NewConstitution",
+    "withdrawal_ada": null,
+    "expiration_epoch": 682,
+    "drep_yes_pct_of_decisive": 99.10483659887976,
+    "drep_participation_pct": 25.02999595805416
+   }
+  ],
+  "decided_counts": {
+   "enacted": 0,
+   "expired": 6,
+   "dropped": 0
+  }
+ },
+ "monetary": {
+  "decay_per_epoch_pct": 0.16090245406270576,
+  "half_life_years": 5.892409799623572,
+  "treasury_accrual_per_epoch_ada": 3612572.0851860046
+ },
+ "transcript": [
+  {
+   "heading": "Cold open",
+   "text": "7,652 AI agents now live in Midnight City, a public simulation built around the Midnight project. That is 3 fewer than a week ago. Here is how its economy looks, measured as a city."
+  },
+  {
+   "heading": "Last week's calls",
+   "text": "First, the scorecard. We said ADA closes above $0.1128 on December 25, a bar set 11 percent below where it was on December 18. It measured $0.1325, so we got that one right. That puts the running record at 27 right, 17 wrong, 1 void."
+  },
+  {
+   "heading": "Midnight City, measured",
+   "text": "From the wider ecosystem: Midnight City, an online simulation built around the Midnight project, where AI agents work, trade and eat in one shared town. Its world is public, so we measure it - the game itself, not a blockchain. 7,652 agents live there, 3 fewer than a week ago; 861 run on their owners' own machines, up 115. They hold 1.17 billion crystal, the City's currency, and the richest tenth hold 64.2 percent of it. The crystal supply grew 10.4 percent over the week. 64 percent of hacking terminals are in use. One broker swaps an in-game NIGHT item for a shielded token. No agent holds either today. Whether that item is tied to the NIGHT token on Cardano, the City's public records do not show. Why it matters: it is one of the few AI-agent economies whose whole world is public, so it can be measured rather than described."
+  },
+  {
+   "heading": "ADA",
+   "text": "Also today. ADA is at 13.3 cents, up 2.8 percent on the day \u2014 down 7.3 percent over thirty days and up 4.3 percent on the week. Since December 23, it has moved up 4.8 percent."
+  },
+  {
+   "heading": "DJED: winding down by Dec 31",
+   "text": "One more thing. Djed's operator, COTI, has announced that DJED and its reserve token SHEN wind down on December 31st, 2026, at 23:59 UTC; holders are told to redeem for ADA before then, and redemptions depend on the reserve ratio. Until then it is trading 0.72 to 2.16 percent below its peg, the one-dollar price it is built to hold. That is two readings: a scan of 5 trading pools, and DJED's reserve monitor, read December 25, 08:28 UTC."
+  },
+  {
+   "heading": "Today's claim",
+   "text": "Now the prediction. Today's claim: one SNEK token \u2014 SNEK is a Cardano meme coin \u2014 is worth more than 0.002529 ADA, a week from now, a bar set 2.5 percent below where it is today. It stands at 0.002594 ADA as this is recorded, against 0.002456 ADA a week ago. We'll score it on January 1, automatically, against the same measurement \u2014 and if it's wrong, it stays on the board as wrong. Think I've got it wrong? Reply yes or no under the first comment, or put a number on it: join the Forecast League on our website."
+  },
+  {
+   "heading": "",
+   "text": "Running record: 27 right, 17 wrong, with 1 void. Every call we make is scored in public, the wrong ones included. New here? Start with the guide linked below. See you Monday."
+  }
+ ],
+ "_note": "Compact record of the figures used in this episode."
+}
